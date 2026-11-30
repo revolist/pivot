@@ -25,16 +25,16 @@
     </section>
 
     <section v-else-if="step === 2" class="import-review" aria-labelledby="import-review-title">
-      <div class="import-section-heading"><div><span class="import-eyebrow">Review import</span><h1 id="import-review-title">Review your data</h1><p>Check the worksheet, headers, and field types before creating your pivot.</p></div><Button class="import-btn" type="button" @click="replaceFile"><ImportIcon name="reset" /> Choose another file</Button></div>
+      <h1 id="import-review-title" class="import-sr-only">Review your data</h1>
       <div class="import-review-card">
-        <div class="import-file-summary"><span class="import-file-symbol"><ImportIcon name="file" /></span><div><strong>{{ workbook?.name }}</strong><small>{{ workbook?.sheets.length }} sheet{{ workbook?.sheets.length === 1 ? '' : 's' }} available · processed locally</small></div><span class="import-detected"><ImportIcon name="check" /> Ready to import</span></div>
+        <div class="import-file-summary"><span class="import-file-symbol"><ImportIcon name="file" /></span><div><strong>{{ workbook?.name }}</strong><small>{{ workbook?.sheets.length }} sheet{{ workbook?.sheets.length === 1 ? '' : 's' }} available · processed locally</small></div><span class="import-detected"><ImportIcon name="check" /> Ready to import</span><Button class="import-btn import-replace-file" type="button" @click="replaceFile"><ImportIcon name="reset" /> Choose another file</Button></div>
         <div class="import-review-controls">
           <label>Worksheet<Dropdown class="rv-select" :value="sheetIndex" :source="worksheetOptions"
             :config="dropdownConfig('Worksheet')" @update:model-value="value => sheetIndex = Number(value)" /></label>
           <label>Header row<input v-rv-control v-model.number="headerRow" type="number" min="1" :max="Math.max(1, cells.length - 1)" aria-label="Header row" /></label>
           <label>Decimal separator<Dropdown class="rv-select" :value="decimal" :source="decimalOptions"
             :config="dropdownConfig('Decimal separator')" @update:model-value="value => decimal = value as '.' | ','" /></label>
-          <details class="import-range"><summary v-rv-control>Data range</summary><div><label>First data row<input v-rv-control v-model.number="firstRow" type="number" :min="headerRow + 1" :max="cells.length" /></label><label>Last data row<input v-rv-control v-model.number="lastRow" type="number" :min="firstRow" :max="cells.length" /></label></div></details>
+          <div class="import-range"><span class="import-range__label">Data range</span><PreactRangeSlider :min="Math.min(headerRow + 1, cells.length)" :max="cells.length" :from-value="firstRow" :to-value="lastRow" :step="1" :scale-factor="1" :show-range-inputs="true" from-aria-label="First data row" to-aria-label="Last data row" :on-range-change="changeDataRange" /></div>
         </div>
         <div v-if="inspectionError" class="import-inline-warning" role="alert">{{ inspectionError }}</div>
         <template v-else>
@@ -54,8 +54,7 @@
       <div class="import-report-body">
         <section class="import-results" aria-label="Report results">
           <div class="import-report-toolbar"><SegmentedSwitch class="import-view-tabs" :value="activeView" :options="views" role="tablist" aria-label="Data view"
-            @update:model-value="value => changeView(value as View)" /><div><Button type="button" class="import-btn import-fields-toggle" :aria-expanded="fieldsOpen" @click="openFields"><ImportIcon name="fields" /> Fields</Button><IconButton label="Export CSV" :icon="downloadIcon" :disabled="activeView === 'source' || !pivot?.values.length" @click="exportCsv" /></div></div>
-          <div class="import-report-caption"><div><h2>{{ reportTitle }}</h2><p>{{ activeView === 'source' ? 'Original selected records, with your accepted field types.' : 'Arrange fields and choose aggregations in the field builder.' }}</p></div><Button type="button" class="import-reset" @click="resetReport">Reset layout</Button></div>
+            @update:model-value="value => changeView(value as View)" /><div><Button type="button" class="import-btn import-fields-toggle" :aria-expanded="fieldsOpen" @click="openFields"><ImportIcon name="fields" /> Fields</Button><Button type="button" class="import-reset" @click="resetReport">Reset layout</Button><IconButton label="Export CSV" :icon="downloadIcon" :disabled="activeView === 'source' || !pivot?.values.length" @click="exportCsv" /></div></div>
           <div v-show="activeView === 'pivot'" class="import-pivot-stage">
             <div v-if="!pivot?.values.length" class="import-empty-report"><span><ImportIcon name="table" /></span><h3>Build your first report</h3><p>Add a field to Values in the field builder to create your report.</p><Button class="import-btn" type="button" @click="openFields">Open field builder →</Button></div>
             <RevoGrid v-if="pivot" :key="reportVersion" class="import-result-grid cell-border" hide-attribution readonly resize :source="reportRows" :columns="reportColumns" :plugins="plugins" :pivot.prop="pivot" :pivot-charts.prop="chartConfig" :theme="isDark ? 'darkCompact' : 'compact'" :row-size="38" :col-size="165" stretch @aftergridinit="onGridReady" @pivot-config-update="onConfigUpdate" />
@@ -73,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import { Button, Dropdown, IconButton, SegmentedSwitch } from '@revolist/ui/vue';
+import { Button, Dropdown, IconButton, PreactRangeSlider, SegmentedSwitch } from '@revolist/ui/vue';
 import downloadIcon from '@fortawesome/fontawesome-free/svgs/solid/download.svg?raw';
 import { vRvControl } from '@revolist/ui/vue-control';
 import '@revolist/ui/styles.css';
@@ -121,6 +120,10 @@ watch(cells, () => {
 watch(decimal, refreshFields);
 watch(headerRow, () => { firstRow.value = headerRow.value + 1; refreshFields(); });
 watch([firstRow, lastRow], refreshFields);
+function changeDataRange(range: { fromValue: number; toValue: number }) {
+  firstRow.value = range.fromValue;
+  lastRow.value = range.toValue;
+}
 const prepared = computed(() => prepareSource(table.value.source, fields.value, decimal.value));
 const mixedFields = computed(() => fields.value.filter(field => field.mixed && field.type === 'text').map(field => field.name));
 const suggestion = computed(() => suggestReport(fields.value));

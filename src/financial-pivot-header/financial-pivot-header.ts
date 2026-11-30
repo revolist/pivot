@@ -1,6 +1,8 @@
 import { controlAttributes, createControl } from '@revolist/ui';
 import '@revolist/ui/styles.css';
-import '../shared/pivot-report-tabs.css';
+import { Dropdown } from '@revolist/ui/preact';
+import { renderPreactInto } from '@revolist/ui/preact-mount';
+import { h } from 'preact';
 import { TooltipController } from '@revolist/ui/surfaces';
 import { FINANCIAL_ANALYSIS_PRESET_IDS, FINANCIAL_PRESETS, type FinancialPresetId } from '../financial.pivot';
 
@@ -97,6 +99,8 @@ class FinancialPivotHeader extends HTMLElement {
     document.removeEventListener('scroll', this.positionExportOnScroll, true);
     window.removeEventListener('resize', this.positionExportMenu);
     this.exportTooltip.destroy();
+    const preset = this.querySelector<HTMLElement>('.financial-pivot-header__preset-switch');
+    if (preset) renderPreactInto(preset, null);
     this.replaceChildren();
   }
 
@@ -104,42 +108,26 @@ class FinancialPivotHeader extends HTMLElement {
     const focusedElement = this.contains(document.activeElement)
       ? document.activeElement as HTMLElement : null;
     const focusedAction = focusedElement?.dataset.action;
-    const focusedPreset = focusedElement?.dataset.value;
+    const focusedPreset = !!focusedElement?.closest('.financial-pivot-header__preset-switch');
     const exportMenuWasOpen = this.querySelector<HTMLDetailsElement>('.financial-pivot-header__menu')?.open;
     const state = this.currentState;
     const root = element('div', 'financial-pivot-header');
     const toolbar = element('div', 'financial-pivot-header__toolbar');
-    const presetSwitch = element('div', 'financial-pivot-header__preset-switch rv-segmented-switch pivot-report-tabs');
-    presetSwitch.setAttribute('role', 'tablist');
-    presetSwitch.setAttribute('aria-label', 'Financial report presets');
+    const previousPreset = this.querySelector<HTMLElement>('.financial-pivot-header__preset-switch');
+    if (previousPreset) renderPreactInto(previousPreset, null);
+    const presetSwitch = element('div', 'financial-pivot-header__preset-switch');
     const analysisMode = state.activePreset && FINANCIAL_ANALYSIS_PRESET_IDS.includes(state.activePreset);
-    for (const preset of FINANCIAL_PRESETS.filter((candidate) =>
-      FINANCIAL_ANALYSIS_PRESET_IDS.includes(candidate.id) === !!analysisMode)) {
-      const active = state.activePreset === preset.id;
-      const button = actionButton(preset.label, () => {
-        if (!active) this.emit(FINANCIAL_PIVOT_PRESET_EVENT, preset.id);
-      });
-      button.className = controlAttributes('button', { class: `financial-pivot-header__preset-tab${active ? ' is-active' : ''}` }).class;
-      button.dataset.value = preset.id;
-      button.setAttribute('role', 'tab');
-      button.classList.add('rv-segmented-switch-item'); button.setAttribute('aria-selected', String(active)); button.classList.toggle('on', button.getAttribute('aria-selected') === 'true');
-      button.tabIndex = active ? 0 : -1;
-      presetSwitch.append(button);
-    }
-    presetSwitch.addEventListener('keydown', (event) => {
-      if (!(event.target instanceof HTMLButtonElement)) return;
-      const tabs = [...presetSwitch.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-      const index = tabs.indexOf(event.target);
-      if (index < 0) return;
-      const next = event.key === 'Home' ? 0
-        : event.key === 'End' ? tabs.length - 1
-          : event.key === 'ArrowRight' ? (index + 1) % tabs.length
-            : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length : -1;
-      if (next < 0) return;
-      event.preventDefault();
-      tabs[next]?.focus();
-      tabs[next]?.click();
-    });
+    const presets = FINANCIAL_PRESETS.filter((candidate) =>
+      FINANCIAL_ANALYSIS_PRESET_IDS.includes(candidate.id) === !!analysisMode);
+    renderPreactInto(presetSwitch, h(Dropdown<FinancialPresetId>, {
+      className: 'rv-select',
+      config: { ariaLabel: 'Financial report presets', topLayer: true, nativeTabNavigation: true },
+      source: presets.map(preset => ({ value: preset.id, label: preset.label })),
+      value: state.activePreset ?? undefined,
+      onChange: value => {
+        if (!Array.isArray(value) && value !== state.activePreset) this.emit(FINANCIAL_PIVOT_PRESET_EVENT, value);
+      },
+    }));
     const actions = element('div', 'financial-pivot-header__actions');
     const viewSwitch = element('div', 'financial-pivot-header__view-switch');
     viewSwitch.setAttribute('role', 'group');
@@ -206,7 +194,7 @@ class FinancialPivotHeader extends HTMLElement {
     this.exportTooltip.bind(summary, 'Export', { onEscape: () => this.closeExportMenu() });
     this.replaceChildren(root);
     this.onExportToggle();
-    if (focusedPreset) this.querySelector<HTMLElement>(`[data-value="${focusedPreset}"]`)?.focus();
+    if (focusedPreset) this.querySelector<HTMLElement>('.financial-pivot-header__preset-switch [role=combobox]')?.focus();
     else if (focusedAction) this.querySelector<HTMLElement>(`[data-action="${focusedAction}"]`)?.focus();
   }
 

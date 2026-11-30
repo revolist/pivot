@@ -3,7 +3,7 @@ packages:
   - "examples/*"
 
 overrides:
-  '@revolist/revogrid': '4.31.5'
+  '@revolist/revogrid': '4.32.1'
 
 minimumReleaseAgeExclude:
   - '@revolist/pivot-trial@4.3.2'

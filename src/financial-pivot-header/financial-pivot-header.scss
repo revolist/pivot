@@ -140,10 +140,10 @@ financial-pivot-header {
 
 /* The main report owns its presentation; Pivot continues to render the grid. */
 .financial-pivot-header { gap: 0; }
-.financial-pivot-header__preset-switch.pivot-report-tabs {
-  width: auto;
-  flex: 0 1 auto;
-  align-self: flex-end;
+.financial-pivot-header__preset-switch {
+  width: 220px;
+  flex: 0 1 220px;
+  align-self: center;
 }
 
 .financial-pivot-header__surface {
@@ -155,7 +155,7 @@ financial-pivot-header {
 }
 .financial-pivot-header__toolbar {
   min-height: 52px;
-  padding: 0;
+  padding: 0 16px;
   gap: 0 12px;
 }
 .financial-pivot-header__actions {
@@ -234,22 +234,12 @@ financial-pivot-header {
 }
 @media (max-width: 900px) {
   .financial-pivot-header__toolbar { flex-wrap: wrap; }
-  .financial-pivot-header__preset-switch.pivot-report-tabs { width: 100%; }
+  .financial-pivot-header__preset-switch { max-width: 100%; }
   .financial-pivot-header__actions { margin-left: 0; }
 }
 @media (max-width: 640px) {
   .financial-pivot-header__actions { flex-wrap: wrap; }
-  .financial-pivot-header__preset-switch.pivot-report-tabs {
-    flex-basis: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    scrollbar-width: thin;
-    box-sizing: border-box;
-    padding-inline-end: 18px;
-    mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
-  }
+
 }
 .financial-pivot-showcase { position: relative; gap: 0; min-height: 0; }
 /* Keep the report flush when another demo loads its spacing utilities later. */

@@ -1,6 +1,7 @@
 import questionIcon from '@fortawesome/fontawesome-free/svgs/solid/question.svg?raw';
 import { applyControlPresentation } from '@revolist/ui';
-import { IconButton, SegmentedSwitch } from '@revolist/ui/preact';
+import { Dropdown, IconButton } from '@revolist/ui/preact';
+import { TooltipController } from '@revolist/ui/core/popover-controller';
 import { h } from 'preact';
 import { renderPreactInto } from '@revolist/ui/preact-mount';
 import '@revolist/ui/styles.css';
@@ -17,7 +18,6 @@ import { generateScaleRowsAsync } from './data';
 import { createScalePivotConfig } from './pivot-config';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
-import '../../../src/shared/pivot-report-tabs.css';
 import './style.css';
 
 defineCustomElements();
@@ -61,9 +61,16 @@ app.innerHTML = `
     </section>
   </section>`;
 applyControlPresentation(app);
+const metricTooltips: TooltipController[] = [];
 const metricHelpHosts = metrics.map(({ id, helpLabel, description }) => {
   const host = app.querySelector<HTMLElement>(`[data-metric-help="${id}"]`)!;
-  renderPreactInto(host, h(IconButton, { label: helpLabel, title: description, icon: questionIcon }));
+  renderPreactInto(host, h(IconButton, { label: helpLabel, icon: questionIcon }));
+  const button = host.querySelector('button');
+  if (button) {
+    const tooltip = new TooltipController();
+    tooltip.bind(button, description, { delay: 200 });
+    metricTooltips.push(tooltip);
+  }
   return host;
 });
 
@@ -93,13 +100,13 @@ const workloadOptions = [
   { value: 1_000_000, label: '1M rows · opt in', title: 'Opt in: generation and Pivot processing may use substantial memory' },
 ];
 function renderWorkloads(count: number, disabled: boolean) {
-  renderPreactInto(workloadHost, h(SegmentedSwitch<number>, {
-    className: 'scale-workloads pivot-report-tabs',
-    ariaLabel: 'Client workload',
-    options: workloadOptions,
+  renderPreactInto(workloadHost, h(Dropdown<number>, {
+    className: 'scale-workloads rv-select',
+    config: { ariaLabel: 'Client workload', topLayer: true, nativeTabNavigation: true },
+    source: workloadOptions,
     value: count,
     disabled,
-    onChange: value => void runClient(value),
+    onChange: value => { if (typeof value === 'number') void runClient(value); },
   }));
 }
 
@@ -215,6 +222,7 @@ void runClient(10_000);
   return () => {
     stopTheme();
     ++runToken;
+    metricTooltips.forEach(tooltip => tooltip.destroy());
     renderPreactInto(workloadHost, null);
     for (const host of metricHelpHosts) renderPreactInto(host, null);
     grid?.remove();
