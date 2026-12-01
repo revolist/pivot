@@ -84,7 +84,6 @@ const formatCount = (value: number) => new Intl.NumberFormat('en-US').format(val
 let grid: HTMLRevoGridElement | undefined;
 let currentCount = 0;
 let generation = 0;
-let layout = false;
 let runToken = 0;
 
   // Keep the host controls and existing grids in sync; new grids read the current preference.
@@ -125,6 +124,15 @@ function createGrid(config: PivotConfig): HTMLRevoGridElement {
   next.className = 'scale-grid';
   next.plugins = [PivotPlugin];
   next.pivot = config;
+  next.addEventListener(PIVOT_MODEL_CHANGED_EVENT, () => {
+    if (next !== grid || !currentCount) return;
+    void next.getPlugins().then(plugins => {
+      if (next !== grid) return;
+      const pivot = plugins.find(plugin => plugin instanceof PivotPlugin);
+      const rows = pivot?.getRuntimeSnapshot()?.config.rows;
+      if (rows?.length) status.textContent = `Rows: ${rows.join(' → ')}.`;
+    });
+  });
   next.readonly = true;
   next.resize = true;
   next.hideAttribution = true;
@@ -153,7 +161,6 @@ function waitForModel(next: HTMLRevoGridElement): Promise<number> {
 
 async function runClient(count: number) {
   const token = ++runToken;
-  layout = false;
   renderWorkloads(count, true);
   status.textContent = `Generating ${formatCount(count)} rows…`;
   output('workload', `${formatCount(count)} client rows`);
@@ -193,11 +200,13 @@ async function switchLayout() {
     status.textContent = 'Load a client workload before measuring a layout interaction.';
     return;
   }
-  const config = createScalePivotConfig();
-  layout = !layout;
-  config.rows = layout ? ['category', 'region'] : ['region', 'segment'];
   output('interaction', '…');
   try {
+    const pivot = (await grid.getPlugins()).find(plugin => plugin instanceof PivotPlugin);
+    const rows = pivot?.getRuntimeSnapshot()?.config.rows;
+    if (!rows) throw new Error('Pivot configuration is not ready');
+    const config = createScalePivotConfig();
+    config.rows = rows[0] === 'category' ? ['region', 'segment'] : ['category', 'region'];
     const changed = waitForModel(grid);
     const start = performance.now();
     grid.pivot = config;
@@ -206,6 +215,7 @@ async function switchLayout() {
     output('interaction', `${(modelTime - start).toFixed(1)} / ${(performance.now() - modelTime).toFixed(1)} ms`);
     status.textContent = `Rows: ${config.rows.join(' → ')}.`;
   } catch (error) {
+    output('interaction', '—');
     status.textContent = `Layout change failed: ${error instanceof Error ? error.message : String(error)}`;
   }
 }
