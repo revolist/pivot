@@ -12,23 +12,23 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
-    "@revolist/revogrid": "4.31.5",
-    "@revolist/pivot": "npm:@revolist/pivot-trial@4.3.2",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.3.2",
-    "@revolist/vue3-datagrid": "4.31.5",
+    "@revolist/revogrid": "4.32.4",
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.4.3",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.4.3",
+    "@revolist/vue3-datagrid": "4.32.4",
     "read-excel-file": "9.2.0",
     "vue": "3.5.40",
-    "@revolist/ui": "4.3.2",
+    "@revolist/ui": "4.4.2",
     "preact": "10.29.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@playwright/test": "1.59.1",
     "typescript": "~6.0.3",
     "vite": "^6.3.5",
     "vitest": "4.1.10",
     "jsdom": "29.1.1",
     "fflate": "0.8.3",
-    "vue-tsc": "2.2.12"
+    "vue-tsc": "^3.2.0"
   }
 }

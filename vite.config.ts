@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import angular from '@analogjs/vite-plugin-angular';
@@ -5,6 +6,15 @@ import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import { trialFilterIdentityPlugin } from './scripts/trial-filter-identity.mjs';
 import { resolvePivotVersion } from './scripts/pivot-version.mjs';
+
+const require = createRequire(import.meta.url)
+let hasPdfJs = false
+try {
+  require.resolve('pdfjs-dist/build/pdf.mjs')
+  hasPdfJs = true
+} catch {
+  // PDF viewer support is optional.
+}
 
 export default defineConfig(({ mode }) => ({
   base: './',
@@ -14,6 +24,7 @@ export default defineConfig(({ mode }) => ({
   optimizeDeps: { exclude: ['@revolist/revogrid-pro', '@revolist/pivot'] },
   build: {
     rollupOptions: {
+      external: hasPdfJs ? [] : [/^pdfjs-dist(?:\/|$)/],
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         charts: fileURLToPath(new URL('./charts.html', import.meta.url)),

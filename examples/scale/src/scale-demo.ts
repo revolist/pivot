@@ -1,6 +1,7 @@
 import questionIcon from '@fortawesome/fontawesome-free/svgs/solid/question.svg?raw';
 import { applyControlPresentation } from '@revolist/ui';
-import { IconButton, SegmentedSwitch } from '@revolist/ui/preact';
+import { Dropdown, IconButton } from '@revolist/ui/preact';
+import { TooltipController } from '@revolist/ui/core/popover-controller';
 import { h } from 'preact';
 import { renderPreactInto } from '@revolist/ui/preact-mount';
 import '@revolist/ui/styles.css';
@@ -17,7 +18,6 @@ import { generateScaleRowsAsync } from './data';
 import { createScalePivotConfig } from './pivot-config';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
-import '../../../src/shared/pivot-report-tabs.css';
 import './style.css';
 
 defineCustomElements();
@@ -61,9 +61,16 @@ app.innerHTML = `
     </section>
   </section>`;
 applyControlPresentation(app);
+const metricTooltips: TooltipController[] = [];
 const metricHelpHosts = metrics.map(({ id, helpLabel, description }) => {
   const host = app.querySelector<HTMLElement>(`[data-metric-help="${id}"]`)!;
-  renderPreactInto(host, h(IconButton, { label: helpLabel, title: description, icon: questionIcon }));
+  renderPreactInto(host, h(IconButton, { label: helpLabel, icon: questionIcon }));
+  const button = host.querySelector('button');
+  if (button) {
+    const tooltip = new TooltipController();
+    tooltip.bind(button, description, { delay: 200 });
+    metricTooltips.push(tooltip);
+  }
   return host;
 });
 
@@ -77,7 +84,6 @@ const formatCount = (value: number) => new Intl.NumberFormat('en-US').format(val
 let grid: HTMLRevoGridElement | undefined;
 let currentCount = 0;
 let generation = 0;
-let layout = false;
 let runToken = 0;
 
   // Keep the host controls and existing grids in sync; new grids read the current preference.
@@ -93,13 +99,13 @@ const workloadOptions = [
   { value: 1_000_000, label: '1M rows · opt in', title: 'Opt in: generation and Pivot processing may use substantial memory' },
 ];
 function renderWorkloads(count: number, disabled: boolean) {
-  renderPreactInto(workloadHost, h(SegmentedSwitch<number>, {
-    className: 'scale-workloads pivot-report-tabs',
-    ariaLabel: 'Client workload',
-    options: workloadOptions,
+  renderPreactInto(workloadHost, h(Dropdown<number>, {
+    className: 'scale-workloads rv-select',
+    config: { ariaLabel: 'Client workload', topLayer: true, nativeTabNavigation: true },
+    source: workloadOptions,
     value: count,
     disabled,
-    onChange: value => void runClient(value),
+    onChange: value => { if (typeof value === 'number') void runClient(value); },
   }));
 }
 
@@ -118,6 +124,15 @@ function createGrid(config: PivotConfig): HTMLRevoGridElement {
   next.className = 'scale-grid';
   next.plugins = [PivotPlugin];
   next.pivot = config;
+  next.addEventListener(PIVOT_MODEL_CHANGED_EVENT, () => {
+    if (next !== grid || !currentCount) return;
+    void next.getPlugins().then(plugins => {
+      if (next !== grid) return;
+      const pivot = plugins.find(plugin => plugin instanceof PivotPlugin);
+      const rows = pivot?.getRuntimeSnapshot()?.config.rows;
+      if (rows?.length) status.textContent = `Rows: ${rows.join(' → ')}.`;
+    });
+  });
   next.readonly = true;
   next.resize = true;
   next.hideAttribution = true;
@@ -146,7 +161,6 @@ function waitForModel(next: HTMLRevoGridElement): Promise<number> {
 
 async function runClient(count: number) {
   const token = ++runToken;
-  layout = false;
   renderWorkloads(count, true);
   status.textContent = `Generating ${formatCount(count)} rows…`;
   output('workload', `${formatCount(count)} client rows`);
@@ -186,11 +200,13 @@ async function switchLayout() {
     status.textContent = 'Load a client workload before measuring a layout interaction.';
     return;
   }
-  const config = createScalePivotConfig();
-  layout = !layout;
-  config.rows = layout ? ['category', 'region'] : ['region', 'segment'];
   output('interaction', '…');
   try {
+    const pivot = (await grid.getPlugins()).find(plugin => plugin instanceof PivotPlugin);
+    const rows = pivot?.getRuntimeSnapshot()?.config.rows;
+    if (!rows) throw new Error('Pivot configuration is not ready');
+    const config = createScalePivotConfig();
+    config.rows = rows[0] === 'category' ? ['region', 'segment'] : ['category', 'region'];
     const changed = waitForModel(grid);
     const start = performance.now();
     grid.pivot = config;
@@ -199,6 +215,7 @@ async function switchLayout() {
     output('interaction', `${(modelTime - start).toFixed(1)} / ${(performance.now() - modelTime).toFixed(1)} ms`);
     status.textContent = `Rows: ${config.rows.join(' → ')}.`;
   } catch (error) {
+    output('interaction', '—');
     status.textContent = `Layout change failed: ${error instanceof Error ? error.message : String(error)}`;
   }
 }
@@ -215,6 +232,7 @@ void runClient(10_000);
   return () => {
     stopTheme();
     ++runToken;
+    metricTooltips.forEach(tooltip => tooltip.destroy());
     renderPreactInto(workloadHost, null);
     for (const host of metricHelpHosts) renderPreactInto(host, null);
     grid?.remove();
