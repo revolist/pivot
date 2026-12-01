@@ -86,7 +86,9 @@ export function load(
   sidebar.append(pivotSettingsMount, chartSettingsMount);
 
   container.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && configuratorVisible) toggleFields();
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (configuratorVisible) toggleFields();
+    else if (expanded) { expanded = false; refreshLayout(); }
   });
 
   function applyPivotOptions() {

@@ -267,3 +267,19 @@ test('media-selected dark reports keep readable headers and group rows', async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+
+test('Escape exits the expanded workspace after closing fields', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Expand workspace' }).click();
+  const workspace = page.locator('.financial-pivot-showcase');
+  await expect(workspace).toHaveAttribute('data-expanded', 'true');
+  await page.getByRole('button', { name: 'Configurator', exact: true }).click();
+  const fields = page.getByRole('complementary', { name: 'Pivot fields' });
+  await expect(fields).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(fields).toBeHidden();
+  await expect(workspace).toHaveAttribute('data-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(workspace).toHaveAttribute('data-expanded', 'false');
+});
