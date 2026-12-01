@@ -3,7 +3,7 @@
     class="financial-pivot-showcase grow flex flex-col gap-2 h-full box-border"
     :class="{ 'financial-pivot-showcase--chart': chartVisible }"
     :data-expanded="expanded"
-    @keydown.esc="configuratorVisible = false"
+    @keydown.esc="onWorkspaceEscape"
   >
     <div class="financial-pivot-main">
       <financial-pivot-header
@@ -114,6 +114,11 @@ const activePreset = ref<FinancialPresetId>(props.initialPreset ?? restoreActive
 const pivotConfig = shallowRef<PivotConfig>(restorePivotConfig(activePreset.value));
 const configuratorVisible = ref(false);
 const expanded = ref(false);
+function onWorkspaceEscape(event: KeyboardEvent) {
+  if (event.defaultPrevented) return;
+  if (configuratorVisible.value) configuratorVisible.value = false;
+  else if (expanded.value) expanded.value = false;
+}
 const chartVisible = ref(false);
 const chartContainer = ref<HTMLElement>();
 let chart: PivotChartRef | undefined;

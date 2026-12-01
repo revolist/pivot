@@ -202,7 +202,11 @@ function PivotShowcase({ rows, initialPreset = 'sales', chartTitle }: PivotProps
     <div
       className={`financial-pivot-showcase grow flex flex-col gap-2 h-full p-2 box-border${chartVisible ? ' financial-pivot-showcase--chart' : ''}`}
       data-expanded={expanded}
-      onKeyDown={(event) => { if (event.key === 'Escape') setConfiguratorVisible(false); }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        if (configuratorVisible) setConfiguratorVisible(false);
+        else if (expanded) setExpanded(false);
+      }}
     >
       <div className="financial-pivot-main">
         <financial-pivot-header ref={headerRef} />

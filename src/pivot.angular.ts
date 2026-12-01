@@ -56,7 +56,7 @@ defineFinancialPivotHeaderElement();
       class="financial-pivot-showcase grow flex flex-col gap-2 h-full p-2 box-border"
       [class.financial-pivot-showcase--chart]="chartVisible()"
       [attr.data-expanded]="expanded()"
-      (keydown.escape)="configuratorVisible.set(false)"
+      (keydown.escape)="onWorkspaceEscape($event)"
     >
       <div class="financial-pivot-main">
         <financial-pivot-header
@@ -200,6 +200,12 @@ export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDest
       this.gridResizeObserver.observe(this.gridHost.nativeElement);
       this.fitColumns();
     }
+  }
+
+  onWorkspaceEscape(event: KeyboardEvent) {
+    if (event.defaultPrevented) return;
+    if (this.configuratorVisible()) this.configuratorVisible.set(false);
+    else if (this.expanded()) this.expanded.set(false);
   }
 
   toggleFields() {
