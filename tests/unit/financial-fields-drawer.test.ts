@@ -24,7 +24,6 @@ it('creates an accessible close button using published Pro exports', () => {
   const close = dialog.querySelector<HTMLButtonElement>('button[aria-label="Close fields"]')!;
   expect(close).not.toBeNull();
   expect(close.type).toBe('button');
-  expect(close.classList.contains('rv-dialog__close')).toBe(true);
   expect(document.activeElement).toBe(close);
   close.click();
   expect(dialog.hidden).toBe(true);

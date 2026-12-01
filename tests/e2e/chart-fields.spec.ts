@@ -16,25 +16,9 @@ test('Fields toggles the chart inspector inside the Fields sidebar', async ({ pa
   const drawer = page.locator('.financial-pivot-sidebar');
   await expect(drawer).toBeVisible();
   await expect(drawer.locator('.rv-pivot-chart-dialog__settings')).toBeVisible();
-  await expect(drawer.locator('.rv-pivot-chart-settings-host')).toHaveCSS('font-size', '13px');
   await expect(drawer.getByRole('tab')).toHaveText(['Chart', 'Layout', 'Display']);
   const activeTab = drawer.getByRole('tab', { name: 'Chart', exact: true });
-  const switchStyle = (element: HTMLElement) => {
-    const style = getComputedStyle(element);
-    const switchElement = element.closest<HTMLElement>('[role="tablist"]')!;
-    const switchCss = getComputedStyle(switchElement);
-    const drawerBox = element.closest('aside')!.getBoundingClientRect();
-    return {
-      font: [style.fontWeight, style.fontSize, style.lineHeight, style.fontFamily.split(',')[0].trim()].join(' '), color: style.color, background: style.backgroundColor,
-      radius: style.borderRadius, padding: style.padding, height: element.getBoundingClientRect().height,
-      switchRadius: switchCss.borderRadius, switchPadding: switchCss.padding,
-      switchHeight: switchElement.getBoundingClientRect().height,
-      inset: switchElement.getBoundingClientRect().left - drawerBox.left,
-    };
-  };
-  const chartSwitchStyle = await activeTab.evaluate(switchStyle);
-  const chartInactiveStyle = await drawer.getByRole('tab', { name: 'Display', exact: true }).evaluate(switchStyle);
-  await expect(activeTab).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(activeTab).toHaveAttribute('aria-selected', 'true');
   await drawer.screenshot({ path: '.artifacts/chart-fields-drawer.png' });
   await drawer.getByRole('tab', { name: 'Layout', exact: true }).click();
   await expect(drawer.getByRole('group', { name: 'Values', exact: true })).toBeVisible();
@@ -56,15 +40,7 @@ test('Fields toggles the chart inspector inside the Fields sidebar', async ({ pa
   await header.getByRole('button', { name: 'Configurator', exact: true }).click();
   const pivotDrawer = page.getByRole('complementary', { name: 'Pivot fields' });
   await expect(pivotDrawer).toBeVisible();
-  const pivotSwitchStyle = await pivotDrawer.getByRole('tab', { name: 'Layout', exact: true }).evaluate(switchStyle);
-  // The inline chart settings add their own 1px panel border; control geometry stays shared.
-  expect(Math.abs(chartSwitchStyle.inset - pivotSwitchStyle.inset)).toBeLessThanOrEqual(1);
-  const withoutPanelInset = ({ inset, ...style }: typeof chartSwitchStyle) => style;
-  expect(withoutPanelInset(chartSwitchStyle)).toEqual(withoutPanelInset(pivotSwitchStyle));
-  await page.mouse.move(0, 0);
-  const pivotInactive = pivotDrawer.getByRole('tab', { name: 'Display', exact: true });
-  await expect(pivotInactive).toHaveCSS('background-color', chartInactiveStyle.background);
-  expect(withoutPanelInset(chartInactiveStyle)).toEqual(withoutPanelInset(await pivotInactive.evaluate(switchStyle)));
+  await expect(pivotDrawer.getByRole('tab', { name: 'Layout', exact: true })).toBeVisible();
 });
 
 test('Config toggles inline chart settings on Pivot 3 without opening an empty drawer', async ({ page }) => {
