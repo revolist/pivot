@@ -4,6 +4,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { mountScaleDemo } from './scale-demo';
 const host = ref<HTMLElement | null>(null);
 let cleanup: (() => void) | undefined;
-onMounted(() => { if (host.value) cleanup = mountScaleDemo(host.value); });
+onMounted(() => {
+  if (host.value) cleanup = mountScaleDemo(host.value);
+});
 onBeforeUnmount(() => cleanup?.());
 </script>

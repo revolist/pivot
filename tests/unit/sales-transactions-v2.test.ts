@@ -31,14 +31,23 @@ describe('synthetic sales transactions v2', () => {
       quarters.add(`${row.Year}-${row.Quarter}`);
       lineIds.add(row['Line ID']);
       orderIds.add(row['Order ID']);
-      const details = [row.Date, row.Country, row.Segment, row.Channel, row['Discount Band']].join('|');
+      const details = [
+        row.Date,
+        row.Country,
+        row.Segment,
+        row.Channel,
+        row['Discount Band'],
+      ].join('|');
       expect(orderDetails.get(row['Order ID']) ?? details).toBe(details);
       orderDetails.set(row['Order ID'], details);
       expect(row.Date).toMatch(/^202[45]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9])$/);
       expect(row['Line ID']).toMatch(/^ORD-202[45]-\d{5}-L[12]$/);
     }
 
-    expect([...years]).toEqual([[2024, 10_000], [2025, 10_000]]);
+    expect([...years]).toEqual([
+      [2024, 10_000],
+      [2025, 10_000],
+    ]);
     expect(months.size).toBe(24);
     expect(quarters.size).toBe(8);
     expect(lineIds.size).toBe(20_000);
@@ -57,20 +66,36 @@ describe('synthetic sales transactions v2', () => {
     expect(totalCents(rows2025, 'Profit')).toBe(843_093_285);
 
     for (const row of SALES_TRANSACTIONS_V2) {
-      expect(cents(row['Gross Sales']) - cents(row.Discounts)).toBe(cents(row.Sales));
+      expect(cents(row['Gross Sales']) - cents(row.Discounts)).toBe(
+        cents(row.Sales),
+      );
       expect(cents(row.Sales) - cents(row.COGS)).toBe(cents(row.Profit));
       expect(row['Units Sold']).toBeGreaterThan(0);
     }
 
     const salesFor = (rows: SalesTransactionV2[], product: string) =>
-      totalCents(rows.filter((row) => row.Product === product), 'Sales');
+      totalCents(
+        rows.filter((row) => row.Product === product),
+        'Sales',
+      );
     const averageUnits = (quarter: string) => {
-      const matching = SALES_TRANSACTIONS_V2.filter((row) => row.Quarter === quarter);
-      return matching.reduce((sum, row) => sum + row['Units Sold'], 0) / matching.length;
+      const matching = SALES_TRANSACTIONS_V2.filter(
+        (row) => row.Quarter === quarter,
+      );
+      return (
+        matching.reduce((sum, row) => sum + row['Units Sold'], 0) /
+        matching.length
+      );
     };
-    expect(salesFor(rows2025, 'Cobalt Cloud')).toBeGreaterThan(salesFor(rows2024, 'Cobalt Cloud'));
-    expect(salesFor(rows2025, 'Delta One')).toBeLessThan(salesFor(rows2024, 'Delta One'));
+    expect(salesFor(rows2025, 'Cobalt Cloud')).toBeGreaterThan(
+      salesFor(rows2024, 'Cobalt Cloud'),
+    );
+    expect(salesFor(rows2025, 'Delta One')).toBeLessThan(
+      salesFor(rows2024, 'Delta One'),
+    );
     expect(averageUnits('Q4')).toBeGreaterThan(averageUnits('Q2'));
-    expect(SALES_TRANSACTIONS_V2.filter((row) => row.Profit < 0)).toHaveLength(1_254);
+    expect(SALES_TRANSACTIONS_V2.filter((row) => row.Profit < 0)).toHaveLength(
+      1_254,
+    );
   });
 });

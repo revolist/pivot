@@ -15,13 +15,13 @@ compare its total with the matching source tickets. No backend or account is nee
 
 ## Where to change the code
 
-| Concern | File in `src/` |
-| --- | --- |
-| Filters, Pivot and source-ticket detail panel | `OperationsPivot.vue` |
-| Deterministic tickets, filtering and cell-to-record matching | `tickets.ts` |
-| Dimensions, measures and aggregators | `pivot.ts` |
-| Shared mount/unmount lifecycle | `operations-demo.ts` |
-| Framework hosts | `OperationsDemo.vue`, `OperationsDemo.ts`, `OperationsDemo.tsx`, `OperationsDemoAngular.ts` |
+| Concern                                                      | File in `src/`                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Filters, Pivot and source-ticket detail panel                | `OperationsPivot.vue`                                                                       |
+| Deterministic tickets, filtering and cell-to-record matching | `tickets.ts`                                                                                |
+| Dimensions, measures and aggregators                         | `pivot.ts`                                                                                  |
+| Shared mount/unmount lifecycle                               | `operations-demo.ts`                                                                        |
+| Framework hosts                                              | `OperationsDemo.vue`, `OperationsDemo.ts`, `OperationsDemo.tsx`, `OperationsDemoAngular.ts` |
 
 Adapt your ticket fields in `tickets.ts` and `pivot.ts` together. Keep unresolved
 resolution hours blank so averages count only resolved tickets. All hosts share
@@ -43,7 +43,6 @@ Focused Vue demo of support-ticket volume, average resolution time, SLA breaches
 Select a team or priority to filter the Pivot and the source ticket grid together. The RevoGrid detail view lists the exact records in the selected scope, with scrolling and 15-record pages controlled by `PaginationPlugin`. Focus a Pivot value cell, then choose **Inspect focused value cell** to show the matching records from that same filtered source. Public Pivot row and column metadata define the focused cell's scope. The detail panel identifies whether it shows the selected scope or a Pivot cell.
 
 Run `pnpm test`, `pnpm build`, or `pnpm dev` from this package. The source also includes Vanilla TypeScript, React, and Angular embed variants used by the docs.
-
 
 ## Calculation policy
 

@@ -1,5 +1,7 @@
 /* Shared standalone demo viewport, header and workspace frame. */
-:root { background: #fff; }
+:root {
+  background: #fff;
+}
 .standalone-demo-shell {
   display: flex;
   flex-direction: column;
@@ -19,7 +21,9 @@
   background: #f8f8f8;
 }
 .standalone-demo-shell__heading h1,
-.standalone-demo-shell__heading p { margin: 0; }
+.standalone-demo-shell__heading p {
+  margin: 0;
+}
 .standalone-demo-shell__heading h1 {
   font-size: 14px;
   font-weight: 500;
@@ -47,6 +51,10 @@
   padding: 0;
 }
 @media (prefers-color-scheme: dark) {
-  :root { background: #111827; }
-  .standalone-demo-shell__heading { background: var(--rv-ui-surface-sunken, #171717); }
+  :root {
+    background: #111827;
+  }
+  .standalone-demo-shell__heading {
+    background: var(--rv-ui-surface-sunken, #171717);
+  }
 }

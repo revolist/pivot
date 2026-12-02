@@ -13,18 +13,64 @@ export const SALES_TRANSACTIONS_V2_VERSION = '2.0.0';
 
 const ROWS_PER_YEAR = 10_000;
 const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ] as const;
-const COUNTRIES = ['Canada', 'France', 'Germany', 'Mexico', 'United States'] as const;
-const SEGMENTS = ['Enterprise', 'Government', 'Midmarket', 'Small Business'] as const;
+const COUNTRIES = [
+  'Canada',
+  'France',
+  'Germany',
+  'Mexico',
+  'United States',
+] as const;
+const SEGMENTS = [
+  'Enterprise',
+  'Government',
+  'Midmarket',
+  'Small Business',
+] as const;
 const CHANNELS = ['Online', 'Partner', 'Retail'] as const;
 const PRODUCTS = [
-  { name: 'Apex Suite', category: 'Productivity', priceCents: 32_000, costCents: 18_500 },
-  { name: 'Beacon Pro', category: 'Productivity', priceCents: 18_500, costCents: 10_400 },
-  { name: 'Cobalt Cloud', category: 'Analytics', priceCents: 12_000, costCents: 6_200 },
-  { name: 'Delta One', category: 'Infrastructure', priceCents: 9_500, costCents: 8_500 },
-  { name: 'Evergreen', category: 'Analytics', priceCents: 24_500, costCents: 15_100 },
+  {
+    name: 'Apex Suite',
+    category: 'Productivity',
+    priceCents: 32_000,
+    costCents: 18_500,
+  },
+  {
+    name: 'Beacon Pro',
+    category: 'Productivity',
+    priceCents: 18_500,
+    costCents: 10_400,
+  },
+  {
+    name: 'Cobalt Cloud',
+    category: 'Analytics',
+    priceCents: 12_000,
+    costCents: 6_200,
+  },
+  {
+    name: 'Delta One',
+    category: 'Infrastructure',
+    priceCents: 9_500,
+    costCents: 8_500,
+  },
+  {
+    name: 'Evergreen',
+    category: 'Analytics',
+    priceCents: 24_500,
+    costCents: 15_100,
+  },
 ] as const;
 const DISCOUNTS = [
   { band: 'None', rate: 0 },
@@ -68,17 +114,34 @@ export function createSalesTransactionsV2(): SalesTransactionV2[] {
       // Q4 is the busy season. Cobalt grows, while Delta demand declines in 2025.
       const baseUnits = 3 + (hash(index, 41) % 18);
       const seasonalUnits = quarterNumber === 4 ? 3 : monthIndex === 1 ? -1 : 0;
-      const productTrend = laterYear ? (productIndex === 2 ? 3 : productIndex === 3 ? -2 : 1) : 0;
+      const productTrend = laterYear
+        ? productIndex === 2
+          ? 3
+          : productIndex === 3
+            ? -2
+            : 1
+        : 0;
       const countryUnits = country === 'United States' ? 2 : 0;
-      const unitsSold = Math.max(1, baseUnits + seasonalUnits + productTrend + countryUnits);
+      const unitsSold = Math.max(
+        1,
+        baseUnits + seasonalUnits + productTrend + countryUnits,
+      );
 
-      const unitPriceCents = Math.round(product.priceCents * (laterYear ? 1.04 : 1));
-      const unitCostCents = Math.round(product.costCents * (laterYear ? 1.03 : 1));
+      const unitPriceCents = Math.round(
+        product.priceCents * (laterYear ? 1.04 : 1),
+      );
+      const unitCostCents = Math.round(
+        product.costCents * (laterYear ? 1.03 : 1),
+      );
       const segmentCostPercent = segment === 'Small Business' ? 106 : 100;
       const grossSalesCents = unitsSold * unitPriceCents;
-      const discountsCents = Math.round((grossSalesCents * discount.rate) / 100);
+      const discountsCents = Math.round(
+        (grossSalesCents * discount.rate) / 100,
+      );
       const salesCents = grossSalesCents - discountsCents;
-      const cogsCents = Math.round((unitsSold * unitCostCents * segmentCostPercent) / 100);
+      const cogsCents = Math.round(
+        (unitsSold * unitCostCents * segmentCostPercent) / 100,
+      );
       const orderId = `ORD-${year}-${String(orderIndex + 1).padStart(5, '0')}`;
 
       rows.push({

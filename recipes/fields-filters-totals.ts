@@ -7,7 +7,10 @@ export function createFieldsFiltersTotalsRecipe() {
     hasConfigurator: true,
     filters: ['Product', 'Discount Band'],
     filterSelections: { 'Discount Band': ['High'] },
-    totals: { subtotals: true, grandTotal: true, grandTotalLabel: 'Grand Total' },
+    totals: {
+      subtotals: true,
+      grandTotal: true,
+      grandTotalLabel: 'Grand Total',
+    },
   };
 }
-

@@ -55,23 +55,97 @@ const numberAggregators = {
 };
 
 const MONTH_ORDER = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
-const monthCompare: NonNullable<PivotConfigDimension['cellCompare']> = (_prop, a, b) =>
+const monthCompare: NonNullable<PivotConfigDimension['cellCompare']> = (
+  _prop,
+  a,
+  b,
+) =>
   MONTH_ORDER.indexOf(String(a.Month)) - MONTH_ORDER.indexOf(String(b.Month));
 
 const FINANCIAL_DIMENSION_DEFINITIONS: PivotConfigDimension[] = [
-  { prop: 'Country', description: 'Customer country', fieldGroup: 'Dimensions', sortable: true, order: 'asc', merge: true, filter: ['string', 'selection'] },
-  { prop: 'Store Country', description: 'Store country, separate from customer country', fieldGroup: 'Dimensions', sortable: true, order: 'asc', merge: true, filter: ['string', 'selection'] },
-  { prop: 'Store', fieldGroup: 'Dimensions', sortable: true, filter: ['string', 'selection'] },
-  { prop: 'Category', fieldGroup: 'Dimensions', sortable: true, order: 'asc', filter: ['string', 'selection'], size: 275 },
-  { prop: 'Subcategory', fieldGroup: 'Dimensions', sortable: true, order: 'asc', filter: ['string', 'selection'] },
-  { prop: 'Brand', fieldGroup: 'Dimensions', sortable: true, order: 'asc', filter: ['string', 'selection'] },
-  { prop: 'Year', fieldGroup: ['Dimensions', 'Date'], sortable: true, order: 'asc', columnType: 'integer', filter: ['number', 'selection'] },
-  { prop: 'Quarter', fieldGroup: ['Dimensions', 'Date'], sortable: true, order: 'asc', filter: ['string', 'selection'], filterOptions: ['Q1', 'Q2', 'Q3', 'Q4'] },
-  { prop: 'Month Number', fieldGroup: ['Dimensions', 'Date'], sortable: true, order: 'asc', columnType: 'integer' },
+  {
+    prop: 'Country',
+    description: 'Customer country',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    order: 'asc',
+    merge: true,
+    filter: ['string', 'selection'],
+  },
+  {
+    prop: 'Store Country',
+    description: 'Store country, separate from customer country',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    order: 'asc',
+    merge: true,
+    filter: ['string', 'selection'],
+  },
+  {
+    prop: 'Store',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    filter: ['string', 'selection'],
+  },
+  {
+    prop: 'Category',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    order: 'asc',
+    filter: ['string', 'selection'],
+    size: 275,
+  },
+  {
+    prop: 'Subcategory',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    order: 'asc',
+    filter: ['string', 'selection'],
+  },
+  {
+    prop: 'Brand',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    order: 'asc',
+    filter: ['string', 'selection'],
+  },
+  {
+    prop: 'Year',
+    fieldGroup: ['Dimensions', 'Date'],
+    sortable: true,
+    order: 'asc',
+    columnType: 'integer',
+    filter: ['number', 'selection'],
+  },
+  {
+    prop: 'Quarter',
+    fieldGroup: ['Dimensions', 'Date'],
+    sortable: true,
+    order: 'asc',
+    filter: ['string', 'selection'],
+    filterOptions: ['Q1', 'Q2', 'Q3', 'Q4'],
+  },
+  {
+    prop: 'Month Number',
+    fieldGroup: ['Dimensions', 'Date'],
+    sortable: true,
+    order: 'asc',
+    columnType: 'integer',
+  },
   {
     prop: 'Month',
     fieldGroup: ['Dimensions', 'Date'],
@@ -121,22 +195,44 @@ const FINANCIAL_DIMENSION_DEFINITIONS: PivotConfigDimension[] = [
     filter: ['number'],
     aggregators: currencyAggregators,
   },
-  { prop: 'Date', fieldGroup: 'Dimensions', sortable: true, filter: ['string'] },
-  { prop: 'Order ID', fieldGroup: 'Dimensions', sortable: true, filter: ['string'] },
-  { prop: 'Line ID', fieldGroup: 'Dimensions', sortable: true, filter: ['string'] },
-  { prop: 'Order Currency', fieldGroup: 'Dimensions', sortable: true, filter: ['string', 'selection'] },
+  {
+    prop: 'Date',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    filter: ['string'],
+  },
+  {
+    prop: 'Order ID',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    filter: ['string'],
+  },
+  {
+    prop: 'Line ID',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    filter: ['string'],
+  },
+  {
+    prop: 'Order Currency',
+    fieldGroup: 'Dimensions',
+    sortable: true,
+    filter: ['string', 'selection'],
+  },
 ];
 
-export const FINANCIAL_DIMENSIONS: PivotConfigDimension[] = FINANCIAL_DIMENSION_DEFINITIONS
-  .map((dimension) => ({
+export const FINANCIAL_DIMENSIONS: PivotConfigDimension[] =
+  FINANCIAL_DIMENSION_DEFINITIONS.map((dimension) => ({
     columnTemplate: columnTypeRenderer,
     ...dimension,
   }));
 
-export const FINANCIAL_COLUMNS: ColumnRegular[] = FINANCIAL_DIMENSIONS.map((dimension) => ({
-  ...dimension,
-  size: dimension.size ?? 150,
-}));
+export const FINANCIAL_COLUMNS: ColumnRegular[] = FINANCIAL_DIMENSIONS.map(
+  (dimension) => ({
+    ...dimension,
+    size: dimension.size ?? 150,
+  }),
+);
 
 /** Developer opt-in for inline Pivot header inputs; report filters remain available when off. */
 export const FINANCIAL_HEADER_FILTERS_ENABLED = false;
@@ -187,11 +283,25 @@ const SALES_OVERVIEW: PivotConfig = {
   filters: ['Year', 'Country', 'Category', 'Brand'],
   filterSelections: { Year: [2025] },
   hasConfigurator: true,
-  contextMenu: { drillThrough: { columns: [
-    'Order ID', 'Line ID', 'Date', 'Country', 'Store Country',
-    'Category', 'Subcategory', 'Product', 'Brand', 'Quantity',
-    'Revenue', 'Cost', 'Gross Profit',
-  ] } },
+  contextMenu: {
+    drillThrough: {
+      columns: [
+        'Order ID',
+        'Line ID',
+        'Date',
+        'Country',
+        'Store Country',
+        'Category',
+        'Subcategory',
+        'Product',
+        'Brand',
+        'Quantity',
+        'Revenue',
+        'Cost',
+        'Gross Profit',
+      ],
+    },
+  },
   flatHeaders: false,
   collapsed: false,
   groupAggregations: true,
@@ -201,7 +311,14 @@ const SALES_OVERVIEW: PivotConfig = {
     collapsed: true,
     placeholder: 'Quarter Total',
   },
-  columnLevels: { 0: { collapsible: true, collapsed: true, filterable: false, sortable: false } },
+  columnLevels: {
+    0: {
+      collapsible: true,
+      collapsed: true,
+      filterable: false,
+      sortable: false,
+    },
+  },
   totals: {
     subtotals: false,
     grandTotal: true,
@@ -258,7 +375,12 @@ const ANALYSIS_BASE: PivotConfig = {
 const PROFIT_ANALYSIS: PivotConfig = {
   ...ANALYSIS_BASE,
   values: [
-    { id: 'profit', prop: 'Gross Profit', aggregator: 'sum', label: 'Gross Profit' },
+    {
+      id: 'profit',
+      prop: 'Gross Profit',
+      aggregator: 'sum',
+      label: 'Gross Profit',
+    },
     { id: 'sales', prop: 'Revenue', aggregator: 'sum', label: 'Revenue' },
   ],
 };
@@ -267,9 +389,20 @@ const CONTRIBUTION_ANALYSIS: PivotConfig = {
   ...ANALYSIS_BASE,
   columns: [],
   values: [
-    { id: 'profit-contribution', prop: 'Gross Profit', aggregator: 'sum', label: 'Profit share',
-      calculation: { type: 'percentOfGrandTotal' }, format: { preset: 'percent' } },
-    { id: 'profit', prop: 'Gross Profit', aggregator: 'sum', label: 'Gross Profit' },
+    {
+      id: 'profit-contribution',
+      prop: 'Gross Profit',
+      aggregator: 'sum',
+      label: 'Profit share',
+      calculation: { type: 'percentOfGrandTotal' },
+      format: { preset: 'percent' },
+    },
+    {
+      id: 'profit',
+      prop: 'Gross Profit',
+      aggregator: 'sum',
+      label: 'Gross Profit',
+    },
   ],
 };
 
@@ -279,8 +412,15 @@ const RUNNING_ANALYSIS: PivotConfig = {
   columns: ['Month'],
   filters: ['Year', 'Product'],
   filterSelections: { Year: [2025] },
-  values: [{ id: 'cumulative-sales', prop: 'Revenue', aggregator: 'sum', label: 'Revenue YTD',
-    calculation: { type: 'runningTotal', axis: 'columns', field: 'Month' } }],
+  values: [
+    {
+      id: 'cumulative-sales',
+      prop: 'Revenue',
+      aggregator: 'sum',
+      label: 'Revenue YTD',
+      calculation: { type: 'runningTotal', axis: 'columns', field: 'Month' },
+    },
+  ],
 };
 
 const YEAR_OVER_YEAR_ANALYSIS: PivotConfig = {
@@ -289,12 +429,29 @@ const YEAR_OVER_YEAR_ANALYSIS: PivotConfig = {
   columns: ['Year'],
   // A collapsed year has two distinct measures but no meaningful single
   // carrier value. Keep both measures visible for the comparison report.
-  columnLevels: { 0: { collapsible: false, collapsed: false, filterable: false, sortable: false } },
+  columnLevels: {
+    0: {
+      collapsible: false,
+      collapsed: false,
+      filterable: false,
+      sortable: false,
+    },
+  },
   values: [
     { id: 'sales', prop: 'Revenue', aggregator: 'sum', label: 'Revenue' },
-    { id: 'sales-yoy', prop: 'Revenue', aggregator: 'sum', label: 'YoY change',
-      calculation: { type: 'percentDifferenceFrom', axis: 'columns', field: 'Year', base: 'previous' },
-      format: { preset: 'percent' } },
+    {
+      id: 'sales-yoy',
+      prop: 'Revenue',
+      aggregator: 'sum',
+      label: 'YoY change',
+      calculation: {
+        type: 'percentDifferenceFrom',
+        axis: 'columns',
+        field: 'Year',
+        base: 'previous',
+      },
+      format: { preset: 'percent' },
+    },
   ],
 };
 
@@ -305,19 +462,45 @@ const RANKING_ANALYSIS: PivotConfig = {
   filters: ['Year', 'Country'],
   filterSelections: { Year: [2025] },
   values: [
-    { id: 'profit', prop: 'Gross Profit', aggregator: 'sum', label: 'Gross Profit' },
-    { id: 'profit-rank', prop: 'Gross Profit', aggregator: 'sum', label: 'Profit rank',
-      calculation: { type: 'rank', axis: 'rows', field: 'Product', order: 'desc' },
+    {
+      id: 'profit',
+      prop: 'Gross Profit',
+      aggregator: 'sum',
+      label: 'Gross Profit',
+    },
+    {
+      id: 'profit-rank',
+      prop: 'Gross Profit',
+      aggregator: 'sum',
+      label: 'Profit rank',
+      calculation: {
+        type: 'rank',
+        axis: 'rows',
+        field: 'Product',
+        order: 'desc',
+      },
       // Rank is a position, not the currency of its source profit measure.
-      format: { preset: 'number', options: { maximumFractionDigits: 0 } } },
+      format: { preset: 'number', options: { maximumFractionDigits: 0 } },
+    },
   ],
 };
 
-export type FinancialPresetId = 'sales' | 'profitability' | 'product'
-  | 'profit' | 'contribution' | 'running' | 'yoy' | 'ranking';
+export type FinancialPresetId =
+  | 'sales'
+  | 'profitability'
+  | 'product'
+  | 'profit'
+  | 'contribution'
+  | 'running'
+  | 'yoy'
+  | 'ranking';
 
 export const FINANCIAL_ANALYSIS_PRESET_IDS: FinancialPresetId[] = [
-  'profit', 'contribution', 'running', 'yoy', 'ranking',
+  'profit',
+  'contribution',
+  'running',
+  'yoy',
+  'ranking',
 ];
 
 export interface FinancialPreset {
@@ -330,23 +513,49 @@ export const FINANCIAL_PRESETS: FinancialPreset[] = [
   {
     id: 'sales',
     label: 'Sales Overview',
-    description: 'Revenue by customer country and category, across quarters · USD',
+    description:
+      'Revenue by customer country and category, across quarters · USD',
   },
   {
     id: 'profitability',
     label: 'Profitability',
-    description: 'Compare revenue, cost and gross profit by product category and quarter.',
+    description:
+      'Compare revenue, cost and gross profit by product category and quarter.',
   },
   {
     id: 'product',
     label: 'Product Performance',
-    description: 'Explore product revenue and quantity within categories and subcategories.',
+    description:
+      'Explore product revenue and quantity within categories and subcategories.',
   },
-  { id: 'profit', label: 'Profit', description: 'How does gross profit vary across categories and years? Expand a year to compare its revenue.' },
-  { id: 'contribution', label: 'Contribution', description: 'What share of total profit comes from each category?' },
-  { id: 'running', label: 'Running total', description: 'How did 2025 revenue accumulate month by month in each country?' },
-  { id: 'yoy', label: 'Year over year', description: 'Which products grew or declined between years? The first year has no prior comparison.' },
-  { id: 'ranking', label: 'Ranking', description: 'Which products rank highest by 2025 profit?' },
+  {
+    id: 'profit',
+    label: 'Profit',
+    description:
+      'How does gross profit vary across categories and years? Expand a year to compare its revenue.',
+  },
+  {
+    id: 'contribution',
+    label: 'Contribution',
+    description: 'What share of total profit comes from each category?',
+  },
+  {
+    id: 'running',
+    label: 'Running total',
+    description:
+      'How did 2025 revenue accumulate month by month in each country?',
+  },
+  {
+    id: 'yoy',
+    label: 'Year over year',
+    description:
+      'Which products grew or declined between years? The first year has no prior comparison.',
+  },
+  {
+    id: 'ranking',
+    label: 'Ranking',
+    description: 'Which products rank highest by 2025 profit?',
+  },
 ];
 
 const PRESET_CONFIGS: Record<FinancialPresetId, PivotConfig> = {
@@ -361,18 +570,26 @@ const PRESET_CONFIGS: Record<FinancialPresetId, PivotConfig> = {
 };
 
 /** Semantic measure formats are shared by the grid and printable report. */
-function financialMeasureFormat(value: PivotConfig['values'][number]): PivotConfig['values'][number]['format'] {
+function financialMeasureFormat(
+  value: PivotConfig['values'][number],
+): PivotConfig['values'][number]['format'] {
   if (value.format) return { ...value.format };
   if (['Revenue', 'Cost', 'Gross Profit'].includes(String(value.prop))) {
     return { preset: 'currency', currency: 'USD', locale: 'en-US' };
   }
   if (value.prop === 'Quantity') {
-    return { preset: 'number', locale: 'en-US', options: { maximumFractionDigits: 0 } };
+    return {
+      preset: 'number',
+      locale: 'en-US',
+      options: { maximumFractionDigits: 0 },
+    };
   }
   return undefined;
 }
 
-export function createFinancialPreset(id: FinancialPresetId = 'sales'): PivotConfig {
+export function createFinancialPreset(
+  id: FinancialPresetId = 'sales',
+): PivotConfig {
   const config = PRESET_CONFIGS[id];
   return {
     ...config,
@@ -380,18 +597,24 @@ export function createFinancialPreset(id: FinancialPresetId = 'sales'): PivotCon
       ...dimension,
       // The default quarter headers use the field panel for filtering. Avoid
       // an unusable filter input on the generated Grand Total column.
-      ...(id === 'sales' && dimension.prop === 'Revenue' ? { filter: false } : {}),
+      ...(id === 'sales' && dimension.prop === 'Revenue'
+        ? { filter: false }
+        : {}),
     })),
     rows: [...config.rows],
     columns: [...(config.columns || [])],
     values: config.values.map((value) => ({
       ...value,
-      calculation: value.calculation ? structuredClone(value.calculation) : undefined,
+      calculation: value.calculation
+        ? structuredClone(value.calculation)
+        : undefined,
       // CSV/XLSX exports retain the original aggregate precision.
       format: financialMeasureFormat(value),
     })),
     filters: [...(config.filters || [])],
-    filterSelections: clonePivotFilterSelectionMap(config.filterSelections || {}),
+    filterSelections: clonePivotFilterSelectionMap(
+      config.filterSelections || {},
+    ),
     columnLevels: config.columnLevels
       ? Object.fromEntries(
           Object.entries(config.columnLevels).map(([level, settings]) => [
@@ -401,33 +624,45 @@ export function createFinancialPreset(id: FinancialPresetId = 'sales'): PivotCon
         )
       : undefined,
     totals: config.totals ? { ...config.totals } : undefined,
-    columnCollapse: typeof config.columnCollapse === 'object'
-      ? {
-          ...config.columnCollapse,
-          aggregator:
-            typeof config.columnCollapse.aggregator === 'object'
-              ? { ...config.columnCollapse.aggregator }
-              : config.columnCollapse.aggregator,
-        }
-      : config.columnCollapse,
+    columnCollapse:
+      typeof config.columnCollapse === 'object'
+        ? {
+            ...config.columnCollapse,
+            aggregator:
+              typeof config.columnCollapse.aggregator === 'object'
+                ? { ...config.columnCollapse.aggregator }
+                : config.columnCollapse.aggregator,
+          }
+        : config.columnCollapse,
   };
 }
 
 export const FINANCIAL_SHOWCASE_PIVOT = createFinancialPreset();
 
 /** Fit Sales Overview while reserving its row-label width in other compact reports. */
-export function financialPivotColumnSize(host: HTMLElement, config: PivotConfig): number {
-  const defaultSalesLayout = config.rows.join('|') === 'Country|Category'
-    && config.columns?.join('|') === 'Quarter|Month'
-    && config.values.length === 1
-    && config.values[0]?.prop === 'Revenue';
+export function financialPivotColumnSize(
+  host: HTMLElement,
+  config: PivotConfig,
+): number {
+  const defaultSalesLayout =
+    config.rows.join('|') === 'Country|Category' &&
+    config.columns?.join('|') === 'Quarter|Month' &&
+    config.values.length === 1 &&
+    config.values[0]?.prop === 'Revenue';
   if (defaultSalesLayout) {
-    return Math.max(130, Math.min(260, Math.floor((host.clientWidth - 275 - 2) / 5)));
+    return Math.max(
+      130,
+      Math.min(260, Math.floor((host.clientWidth - 275 - 2) / 5)),
+    );
   }
   return config.rows.length > 1 ? 275 : 128;
 }
 
-export function fitFinancialPivotColumns(grid: HTMLRevoGridElement, host: HTMLElement, config: PivotConfig): void {
+export function fitFinancialPivotColumns(
+  grid: HTMLRevoGridElement,
+  host: HTMLElement,
+  config: PivotConfig,
+): void {
   grid.colSize = financialPivotColumnSize(host, config);
 }
 
@@ -437,35 +672,58 @@ export function resolveFinancialRows(rows?: DataType[]): DataType[] {
 
 // Recover stale optional subtotal references in saved or already-mounted presets
 // before applying UI changes such as field visibility. Keep other report choices.
-export function reconcileFinancialSubtotalTargets(config: PivotConfig): PivotConfig {
+export function reconcileFinancialSubtotalTargets(
+  config: PivotConfig,
+): PivotConfig {
   const next = { ...config };
   const disabled = config.totals?.disabledSubtotals;
   if (disabled) {
     next.totals = {
       ...config.totals,
       disabledSubtotals: Object.fromEntries(
-        (['rows', 'columns'] as const).flatMap(axis => {
+        (['rows', 'columns'] as const).flatMap((axis) => {
           const rule = disabled[axis];
           if (!rule) return [];
           const fields = config[axis] ?? [];
-          return [[axis, {
-            ...rule,
-            ...(rule.fields ? { fields: rule.fields.filter(field => fields.includes(field)) } : {}),
-            ...(rule.levels ? { levels: rule.levels.filter(level => level < fields.length) } : {}),
-          }]];
+          return [
+            [
+              axis,
+              {
+                ...rule,
+                ...(rule.fields
+                  ? {
+                      fields: rule.fields.filter((field) =>
+                        fields.includes(field),
+                      ),
+                    }
+                  : {}),
+                ...(rule.levels
+                  ? {
+                      levels: rule.levels.filter(
+                        (level) => level < fields.length,
+                      ),
+                    }
+                  : {}),
+              },
+            ],
+          ];
         }),
       ),
     };
   }
   if (config.columnLevels) {
-    const measures = new Set(config.values.map(value => value.prop));
+    const measures = new Set(config.values.map((value) => value.prop));
     next.columnLevels = Object.fromEntries(
       Object.entries(config.columnLevels).map(([level, settings]) => [
         level,
-        settings?.subtotalValues ? {
-          ...settings,
-          subtotalValues: settings.subtotalValues.filter(field => measures.has(field)),
-        } : settings,
+        settings?.subtotalValues
+          ? {
+              ...settings,
+              subtotalValues: settings.subtotalValues.filter((field) =>
+                measures.has(field),
+              ),
+            }
+          : settings,
       ]),
     );
   }
@@ -492,7 +750,13 @@ export function applyFinancialPivotOptions(
       ...dimension,
       // A pinned label must leave room for an entire amount on narrow hosts.
       ...(hostWidth > 0 && hostWidth < 650 && rows.includes(dimension.prop)
-        ? { size: Math.min(dimension.size ?? 180, 180, Math.floor(hostWidth / 2)) }
+        ? {
+            size: Math.min(
+              dimension.size ?? 180,
+              180,
+              Math.floor(hostWidth / 2),
+            ),
+          }
         : {}),
       ...(valueProps.has(dimension.prop) ? { filter: false } : {}),
     })),
@@ -502,13 +766,19 @@ export function applyFinancialPivotOptions(
   };
 
   if (typeof nextConfig.expanded === 'undefined') {
-    nextConfig.expanded = getInitialExpandedGroups(filterPivotSource(data, nextConfig), rows);
+    nextConfig.expanded = getInitialExpandedGroups(
+      filterPivotSource(data, nextConfig),
+      rows,
+    );
   }
 
   return nextConfig;
 }
 
-function getInitialExpandedGroups(data: DataType[], rows: Array<string | number>) {
+function getInitialExpandedGroups(
+  data: DataType[],
+  rows: Array<string | number>,
+) {
   const expanded: Record<string, boolean> = {};
   const groupingDepth = Math.max(0, rows.length - 1);
 

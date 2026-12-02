@@ -14,7 +14,14 @@ export function createScalePivotConfig(): PivotConfig {
     ],
     rows: ['region', 'segment'],
     columns: ['year', 'quarter'],
-    values: [{ prop: 'sales', aggregator: 'sum', label: 'Sales (USD)', format: { preset: 'currency', currency: 'USD' } }],
+    values: [
+      {
+        prop: 'sales',
+        aggregator: 'sum',
+        label: 'Sales (USD)',
+        format: { preset: 'currency', currency: 'USD' },
+      },
+    ],
     filters: ['category'],
     totals: { grandTotal: true, subtotals: true },
     // Collapsed hierarchy rows display their totals through the group aggregate renderer.

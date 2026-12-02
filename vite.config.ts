@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module'
+import { createRequire } from 'node:module';
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import angular from '@analogjs/vite-plugin-angular';
@@ -7,20 +7,25 @@ import vue from '@vitejs/plugin-vue';
 import { trialFilterIdentityPlugin } from './scripts/trial-filter-identity.mjs';
 import { resolvePivotVersion } from './scripts/pivot-version.mjs';
 
-const require = createRequire(import.meta.url)
-let hasPdfJs = false
+const require = createRequire(import.meta.url);
+let hasPdfJs = false;
 try {
-  require.resolve('pdfjs-dist/build/pdf.mjs')
-  hasPdfJs = true
+  require.resolve('pdfjs-dist/build/pdf.mjs');
+  hasPdfJs = true;
 } catch {
   // PDF viewer support is optional.
 }
 
 export default defineConfig(({ mode }) => ({
   base: './',
-  define: mode === 'test' ? {} : {
-    'import.meta.env.REVOGRID_PIVOT_VERSION': JSON.stringify(resolvePivotVersion(import.meta.url)),
-  },
+  define:
+    mode === 'test'
+      ? {}
+      : {
+          'import.meta.env.REVOGRID_PIVOT_VERSION': JSON.stringify(
+            resolvePivotVersion(import.meta.url),
+          ),
+        },
   optimizeDeps: { exclude: ['@revolist/revogrid-pro', '@revolist/pivot'] },
   build: {
     rollupOptions: {
@@ -60,7 +65,16 @@ export default defineConfig(({ mode }) => ({
     trialFilterIdentityPlugin(),
     ...(mode === 'angular' ? [angular()] : []),
     react(),
-    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('revo-') || tag.startsWith('revogr-') || tag.startsWith('financial-') } } }),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) =>
+            tag.startsWith('revo-') ||
+            tag.startsWith('revogr-') ||
+            tag.startsWith('financial-'),
+        },
+      },
+    }),
   ],
   test: {
     environment: 'jsdom',

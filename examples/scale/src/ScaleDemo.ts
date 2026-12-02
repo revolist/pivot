@@ -6,5 +6,8 @@ export function load(parentSelector: string): () => void {
   const host = document.createElement('div');
   parent.append(host);
   const cleanup = mountScaleDemo(host);
-  return () => { cleanup(); host.remove(); };
+  return () => {
+    cleanup();
+    host.remove();
+  };
 }

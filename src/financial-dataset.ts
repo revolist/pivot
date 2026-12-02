@@ -71,45 +71,57 @@ function createFinancialData(): FinancialRow[] {
   [2023, 2024, 2025].forEach((year, yearIndex) => {
     MONTHS.forEach((month, monthIndex) => {
       COUNTRIES.forEach(([country, countryFactor], countryIndex) => {
-        SEGMENTS.forEach(([segment, segmentFactor, costFactor], segmentIndex) => {
-          PRODUCTS.forEach(([product, listPrice, unitCost], productIndex) => {
-            const seed =
-              yearIndex * 1301 +
-              monthIndex * 211 +
-              countryIndex * 47 +
-              segmentIndex * 17 +
-              productIndex * 7;
-            const seasonalFactor = 1 + Math.sin(((monthIndex + 1) / 12) * Math.PI * 2) * 0.16;
-            const trendFactor = 1 + yearIndex * 0.085;
-            const demand = 220 + ((seed * 73 + 191) % 1280);
-            const unitsSold = Math.max(
-              40,
-              Math.round(demand * countryFactor * segmentFactor * seasonalFactor * trendFactor),
-            );
-            const [discountBand, discountRate] = DISCOUNTS[(seed + countryIndex) % DISCOUNTS.length];
-            const price = listPrice * (1 + yearIndex * 0.035);
-            const grossSales = roundCurrency(unitsSold * price);
-            const discounts = roundCurrency(grossSales * discountRate);
-            const sales = roundCurrency(grossSales - discounts);
-            const cogs = roundCurrency(unitsSold * unitCost * costFactor * (1 + yearIndex * 0.025));
+        SEGMENTS.forEach(
+          ([segment, segmentFactor, costFactor], segmentIndex) => {
+            PRODUCTS.forEach(([product, listPrice, unitCost], productIndex) => {
+              const seed =
+                yearIndex * 1301 +
+                monthIndex * 211 +
+                countryIndex * 47 +
+                segmentIndex * 17 +
+                productIndex * 7;
+              const seasonalFactor =
+                1 + Math.sin(((monthIndex + 1) / 12) * Math.PI * 2) * 0.16;
+              const trendFactor = 1 + yearIndex * 0.085;
+              const demand = 220 + ((seed * 73 + 191) % 1280);
+              const unitsSold = Math.max(
+                40,
+                Math.round(
+                  demand *
+                    countryFactor *
+                    segmentFactor *
+                    seasonalFactor *
+                    trendFactor,
+                ),
+              );
+              const [discountBand, discountRate] =
+                DISCOUNTS[(seed + countryIndex) % DISCOUNTS.length];
+              const price = listPrice * (1 + yearIndex * 0.035);
+              const grossSales = roundCurrency(unitsSold * price);
+              const discounts = roundCurrency(grossSales * discountRate);
+              const sales = roundCurrency(grossSales - discounts);
+              const cogs = roundCurrency(
+                unitsSold * unitCost * costFactor * (1 + yearIndex * 0.025),
+              );
 
-            rows.push({
-              Country: country,
-              Segment: segment,
-              Product: product,
-              'Discount Band': discountBand,
-              Date: `${year}-${String(monthIndex + 1).padStart(2, '0')}-15`,
-              Year: year,
-              Month: month,
-              'Units Sold': unitsSold,
-              'Gross Sales': grossSales,
-              Discounts: discounts,
-              Sales: sales,
-              COGS: cogs,
-              Profit: roundCurrency(sales - cogs),
+              rows.push({
+                Country: country,
+                Segment: segment,
+                Product: product,
+                'Discount Band': discountBand,
+                Date: `${year}-${String(monthIndex + 1).padStart(2, '0')}-15`,
+                Year: year,
+                Month: month,
+                'Units Sold': unitsSold,
+                'Gross Sales': grossSales,
+                Discounts: discounts,
+                Sales: sales,
+                COGS: cogs,
+                Profit: roundCurrency(sales - cogs),
+              });
             });
-          });
-        });
+          },
+        );
       });
     });
   });

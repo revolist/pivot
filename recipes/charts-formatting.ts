@@ -11,4 +11,3 @@ export const chartsAndFormattingRecipe = {
     pivotChartsUi: FINANCIAL_PIVOT_CHARTS_UI,
   },
 };
-
