@@ -20,7 +20,7 @@
   color-scheme: dark;
 }
 .scale-demo {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: inherit;
   color: var(--scale-text);
   background: var(--scale-canvas);
 }

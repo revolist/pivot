@@ -7,11 +7,9 @@
   height: 100%;
   overflow: auto;
   color: var(--dash-ink);
-  font:
-    14px/1.45 Inter,
-    ui-sans-serif,
-    system-ui,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  font-family: inherit;
 }
 
 .dashboard-header,
