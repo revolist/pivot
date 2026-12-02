@@ -8,22 +8,33 @@ import type { ContosoSale } from './contoso-data';
 export type DashboardYear = 2024 | 2025;
 export type DashboardRows = 'Country' | 'Category';
 
-const dimensionProps = new Set(['Country', 'Category', 'Brand', 'Year', 'Revenue', 'Quarter']);
+const dimensionProps = new Set([
+  'Country',
+  'Category',
+  'Brand',
+  'Year',
+  'Revenue',
+  'Quarter',
+]);
 
 export const CHARTS_DIMENSIONS: PivotConfigDimension[] = [
-  ...FINANCIAL_DIMENSIONS
-    .filter((dimension) => dimensionProps.has(String(dimension.prop)))
-    .map((dimension) => dimension.prop === 'Revenue'
+  ...FINANCIAL_DIMENSIONS.filter((dimension) =>
+    dimensionProps.has(String(dimension.prop)),
+  ).map((dimension) =>
+    dimension.prop === 'Revenue'
       ? { ...dimension, columnType: 'currency' }
       : dimension.prop === 'Country'
         ? { ...dimension, size: 210 }
-        : dimension),
+        : dimension,
+  ),
 ];
 
-export const CHARTS_COLUMNS: ColumnRegular[] = CHARTS_DIMENSIONS.map((dimension) => ({
-  ...dimension,
-  size: dimension.prop === 'Revenue' ? 160 : dimension.size ?? 135,
-}));
+export const CHARTS_COLUMNS: ColumnRegular[] = CHARTS_DIMENSIONS.map(
+  (dimension) => ({
+    ...dimension,
+    size: dimension.prop === 'Revenue' ? 160 : (dimension.size ?? 135),
+  }),
+);
 
 export function createChartsConfig(
   year: DashboardYear = 2025,
@@ -54,21 +65,40 @@ export function dashboardFilterControl(
 ): { value: string; label: string } {
   const selection = config.filterSelections?.[field];
   const excluded = selection && !Array.isArray(selection);
-  const values = Array.isArray(selection) ? selection : selection?.values ?? [];
-  if (!values.length) return { value: '', label: field === 'Year' ? 'all years' : 'all brands' };
-  const label = values.map(value => value === null ? '(blank)' : String(value)).join(', ');
-  if (!excluded && values.length === 1 && choices.includes(values[0] as string | number)) {
+  const values = Array.isArray(selection)
+    ? selection
+    : (selection?.values ?? []);
+  if (!values.length)
+    return { value: '', label: field === 'Year' ? 'all years' : 'all brands' };
+  const label = values
+    .map((value) => (value === null ? '(blank)' : String(value)))
+    .join(', ');
+  if (
+    !excluded &&
+    values.length === 1 &&
+    choices.includes(values[0] as string | number)
+  ) {
     return { value: String(values[0]), label };
   }
-  return { value: '__custom__', label: excluded ? `excluding ${label}` : label };
+  return {
+    value: '__custom__',
+    label: excluded ? `excluding ${label}` : label,
+  };
 }
 
 /** Change one quick filter while retaining the user's other Fields configuration. */
-export function updateDashboardFilter(config: PivotConfig, field: 'Year' | 'Brand', value: string): PivotConfig {
+export function updateDashboardFilter(
+  config: PivotConfig,
+  field: 'Year' | 'Brand',
+  value: string,
+): PivotConfig {
   const filterSelections = { ...config.filterSelections };
-  if (value) filterSelections[field] = [field === 'Year' ? Number(value) : value];
+  if (value)
+    filterSelections[field] = [field === 'Year' ? Number(value) : value];
   else delete filterSelections[field];
-  return { ...config, filterSelections,
+  return {
+    ...config,
+    filterSelections,
     filters: [...new Set([...(config.filters ?? []), field])],
   };
 }
@@ -90,6 +120,10 @@ const MAX_EXPANDED_COMPARISON_CATEGORIES = 12;
 
 /** Let the panel scroll ordinary reports; keep very large charts bounded and virtualized. */
 export function comparisonChartHeight(categoryCount: number): number {
-  return Math.max(300, Math.min(MAX_EXPANDED_COMPARISON_CATEGORIES, categoryCount)
-    * COMPARISON_CATEGORY_HEIGHT + COMPARISON_CHART_CHROME_HEIGHT);
+  return Math.max(
+    300,
+    Math.min(MAX_EXPANDED_COMPARISON_CATEGORIES, categoryCount) *
+      COMPARISON_CATEGORY_HEIGHT +
+      COMPARISON_CHART_CHROME_HEIGHT,
+  );
 }

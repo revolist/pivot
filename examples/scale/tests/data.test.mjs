@@ -17,7 +17,10 @@ test('synthetic sales contains seasonal and negative-profit cases', () => {
   assert.ok(rows.some((row) => row.profit < 0));
   assert.ok(rows.every((row) => row.year === 2024 || row.year === 2025));
   assert.equal(rows.filter((row) => row.quarter === 'Q4').length, 2_500);
-  assert.equal(Math.round(rows.reduce((total, row) => total + row.sales, 0) * 100), 607_948_994);
+  assert.equal(
+    Math.round(rows.reduce((total, row) => total + row.sales, 0) * 100),
+    607_948_994,
+  );
 });
 
 test('invalid workload sizes fail explicitly', () => {

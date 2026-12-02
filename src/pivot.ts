@@ -4,11 +4,14 @@ import type { PivotConfig, PivotChartRef } from '@revolist/pivot';
 import './financial-pivot-header/financial-pivot-header.scss';
 import { currentTheme, observeCurrentTheme } from './shared/theme';
 import { loadContosoData } from './contoso-data';
+import { restoreActivePreset, restorePivotConfig } from './financial.analytics';
 import {
-  restoreActivePreset,
-  restorePivotConfig,
-} from './financial.analytics';
-import { exportFinancialCsv, exportFinancialXlsx, financialActionError, mountFinancialChart, printFinancialPivot } from './financial.actions';
+  exportFinancialCsv,
+  exportFinancialXlsx,
+  financialActionError,
+  mountFinancialChart,
+  printFinancialPivot,
+} from './financial.actions';
 import {
   FINANCIAL_COLUMNS,
   FINANCIAL_COLUMN_TYPES,
@@ -45,7 +48,8 @@ export function load(
   const providedRows = Array.isArray(rows) && rows.length ? rows : undefined;
   let data = resolveFinancialRows(providedRows);
   let disposed = false;
-  let activePreset: FinancialPresetId = options.initialPreset ?? restoreActivePreset();
+  let activePreset: FinancialPresetId =
+    options.initialPreset ?? restoreActivePreset();
   let pivotConfig: PivotConfig = restorePivotConfig(activePreset);
   let configuratorVisible = false;
   let expanded = false;
@@ -53,7 +57,8 @@ export function load(
   let chart: PivotChartRef | undefined;
 
   const container = document.createElement('div');
-  container.className = 'financial-pivot-showcase grow flex flex-col gap-2 h-full p-2 box-border';
+  container.className =
+    'financial-pivot-showcase grow flex flex-col gap-2 h-full p-2 box-border';
 
   const header = createFinancialPivotHeader({
     activePreset,
@@ -61,7 +66,6 @@ export function load(
     expanded,
     chartVisible,
   });
-
 
   const chartContainer = document.createElement('div');
   chartContainer.className = 'financial-pivot-chart';
@@ -72,7 +76,8 @@ export function load(
   actionError.className = 'financial-pivot-header__question';
 
   const scrollContainer = document.createElement('div');
-  scrollContainer.className = 'financial-pivot-grid-view grow min-h-0 overflow-auto';
+  scrollContainer.className =
+    'financial-pivot-grid-view grow min-h-0 overflow-auto';
   const gridContainer = document.createElement('div');
   gridContainer.className = 'pivot-grid-container h-full overflow-hidden';
   let grid: HTMLRevoGridElement;
@@ -82,13 +87,17 @@ export function load(
   sidebar.className = 'financial-pivot-sidebar';
   const pivotSettingsMount = document.createElement('div');
   const chartSettingsMount = document.createElement('div');
-  pivotSettingsMount.className = chartSettingsMount.className = 'financial-pivot-sidebar__mount';
+  pivotSettingsMount.className = chartSettingsMount.className =
+    'financial-pivot-sidebar__mount';
   sidebar.append(pivotSettingsMount, chartSettingsMount);
 
   container.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
     if (configuratorVisible) toggleFields();
-    else if (expanded) { expanded = false; refreshLayout(); }
+    else if (expanded) {
+      expanded = false;
+      refreshLayout();
+    }
   });
 
   function applyPivotOptions() {
@@ -111,7 +120,10 @@ export function load(
     };
     chartContainer.hidden = !chartVisible;
     sidebar.hidden = !configuratorVisible;
-    sidebar.setAttribute('aria-label', chartVisible ? 'Chart fields' : 'Pivot fields');
+    sidebar.setAttribute(
+      'aria-label',
+      chartVisible ? 'Chart fields' : 'Pivot fields',
+    );
     pivotSettingsMount.hidden = chartVisible;
     chartSettingsMount.hidden = !chartVisible;
     container.classList.toggle('financial-pivot-showcase--chart', chartVisible);
@@ -149,7 +161,10 @@ export function load(
         gridContainer.clientWidth,
       ),
     });
-    grid.addEventListener('pivot-config-update', onPivotConfigUpdate as EventListener);
+    grid.addEventListener(
+      'pivot-config-update',
+      onPivotConfigUpdate as EventListener,
+    );
     gridContainer.appendChild(grid);
     grid.source = data;
   }
@@ -187,7 +202,13 @@ export function load(
         chartVisible = !chartVisible;
         refreshLayout();
         applyPivotOptions();
-        if (chartVisible && !chart) chart = await mountFinancialChart(grid, chartContainer, chartSettingsMount, options.chartTitle);
+        if (chartVisible && !chart)
+          chart = await mountFinancialChart(
+            grid,
+            chartContainer,
+            chartSettingsMount,
+            options.chartTitle,
+          );
       }
     } catch (error) {
       if (action === 'chart') {
@@ -216,16 +237,19 @@ export function load(
   resizeObserver.observe(gridContainer);
   if (!providedRows) {
     actionError.textContent = 'Loading Contoso retail data…';
-    void loadContosoData().then((dataset) => {
-      if (disposed) return;
-      data = dataset.rows;
-      grid.source = data;
-      applyPivotOptions();
-      actionError.textContent = '';
-      refreshLayout();
-    }).catch((error) => {
-      if (!disposed) actionError.textContent = `Could not load the Contoso dataset: ${error instanceof Error ? error.message : String(error)}`;
-    });
+    void loadContosoData()
+      .then((dataset) => {
+        if (disposed) return;
+        data = dataset.rows;
+        grid.source = data;
+        applyPivotOptions();
+        actionError.textContent = '';
+        refreshLayout();
+      })
+      .catch((error) => {
+        if (!disposed)
+          actionError.textContent = `Could not load the Contoso dataset: ${error instanceof Error ? error.message : String(error)}`;
+      });
   }
   const disconnectTheme = observeCurrentTheme((darkTheme) => {
     grid.theme = darkTheme ? 'darkCompact' : 'compact';
@@ -236,7 +260,10 @@ export function load(
     disconnectTheme();
     resizeObserver.disconnect();
     chart?.destroy();
-    grid.removeEventListener('pivot-config-update', onPivotConfigUpdate as EventListener);
+    grid.removeEventListener(
+      'pivot-config-update',
+      onPivotConfigUpdate as EventListener,
+    );
     grid.remove();
     container.remove();
   };

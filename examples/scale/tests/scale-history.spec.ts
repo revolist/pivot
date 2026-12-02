@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('switches the row hierarchy after undo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#status')).toContainText('10,000 rows ready', { timeout: 90_000 });
+  await expect(page.locator('#status')).toContainText('10,000 rows ready', {
+    timeout: 90_000,
+  });
   const switchRows = page.getByRole('button', { name: 'Switch row hierarchy' });
   await switchRows.click();
   await expect(page.locator('#status')).toContainText('category → region');

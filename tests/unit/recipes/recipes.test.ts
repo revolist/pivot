@@ -6,7 +6,9 @@ import { chartsAndFormattingRecipe } from '../../../recipes/charts-formatting';
 describe('Pivot recipes', () => {
   it('provides a minimal analytical model', () => {
     expect(basicPivotRecipe.rows).toEqual(['Country', 'Segment']);
-    expect(basicPivotRecipe.values).toEqual([{ prop: 'Sales', aggregator: 'sum' }]);
+    expect(basicPivotRecipe.values).toEqual([
+      { prop: 'Sales', aggregator: 'sum' },
+    ]);
   });
 
   it('keeps configurator, filters, and totals together', () => {
@@ -18,7 +20,8 @@ describe('Pivot recipes', () => {
 
   it('ships chart and heatmap integration as one recipe', () => {
     expect(chartsAndFormattingRecipe.columnTypes.salesHeatmap).toBeTruthy();
-    expect(chartsAndFormattingRecipe.additionalData.pivotCharts.renderer).toBeTruthy();
+    expect(
+      chartsAndFormattingRecipe.additionalData.pivotCharts.renderer,
+    ).toBeTruthy();
   });
 });
-

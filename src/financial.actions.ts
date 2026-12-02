@@ -1,10 +1,17 @@
 /// <reference types="vite/client" />
 import { FINANCIAL_PIVOT_CHARTS_UI } from './financial.pivot';
-import { PivotPlugin, mountPivotChart, type PivotChartRef, type PivotChartsUiConfig } from '@revolist/pivot';
+import {
+  PivotPlugin,
+  mountPivotChart,
+  type PivotChartRef,
+  type PivotChartsUiConfig,
+} from '@revolist/pivot';
 export { buildPivotPrintTable } from '@revolist/pivot';
 
 /** settingsMountTo is supported from Pivot 4; unknown hosts safely keep settings inline. */
-export function usesChartSettingsDrawer(version = import.meta.env.REVOGRID_PIVOT_VERSION): boolean {
+export function usesChartSettingsDrawer(
+  version = import.meta.env.REVOGRID_PIVOT_VERSION,
+): boolean {
   return Number.parseInt(version ?? '', 10) >= 4;
 }
 
@@ -16,31 +23,53 @@ export function financialChartSettingsUi(
   const drawer = usesChartSettingsDrawer();
   return {
     ...ui,
-    controls: { ...ui?.controls, settings: drawer || visible ? 'enabled' : 'hidden' },
+    controls: {
+      ...ui?.controls,
+      settings: drawer || visible ? 'enabled' : 'hidden',
+    },
     ...(drawer ? { settingsMountTo: mountTo } : {}),
   };
 }
 
-export function setInlineChartSettingsVisible(grid: HTMLRevoGridElement, visible: boolean): void {
-  grid.pivotChartsUi = financialChartSettingsUi(grid.pivotChartsUi, undefined, visible);
+export function setInlineChartSettingsVisible(
+  grid: HTMLRevoGridElement,
+  visible: boolean,
+): void {
+  grid.pivotChartsUi = financialChartSettingsUi(
+    grid.pivotChartsUi,
+    undefined,
+    visible,
+  );
 }
 
 /** Find the active public export owner for this grid. */
 async function getPivotPlugin(grid: HTMLRevoGridElement) {
-  const pivot = (await grid.getPlugins()).find((plugin) => plugin instanceof PivotPlugin);
+  const pivot = (await grid.getPlugins()).find(
+    (plugin) => plugin instanceof PivotPlugin,
+  );
   if (!pivot) throw new Error('The Pivot report is not available.');
   return pivot;
 }
 
 /** Explain chart safety limits without dropping data or leaving an empty chart view. */
 export function financialActionError(error: unknown): string {
-  if (error && typeof error === 'object' && 'code' in error && error.code === 'LIMIT_EXCEEDED') {
+  if (
+    error &&
+    typeof error === 'object' &&
+    'code' in error &&
+    error.code === 'LIMIT_EXCEEDED'
+  ) {
     return 'This report is too detailed to chart. Use Fields to filter the data or choose a grouped report, then open Chart again.';
   }
   return 'Could not complete this report action. Please try again.';
 }
 
-export async function mountFinancialChart(grid: HTMLRevoGridElement, container: HTMLElement, settingsMountTo: HTMLElement, title = 'Pivot Table Demo'): Promise<PivotChartRef> {
+export async function mountFinancialChart(
+  grid: HTMLRevoGridElement,
+  container: HTMLElement,
+  settingsMountTo: HTMLElement,
+  title = 'Pivot Table Demo',
+): Promise<PivotChartRef> {
   const chartUi = { ...FINANCIAL_PIVOT_CHARTS_UI, settingsMountTo };
   grid.pivotChartsUi = chartUi;
   return mountPivotChart(grid, {
@@ -50,9 +79,13 @@ export async function mountFinancialChart(grid: HTMLRevoGridElement, container: 
   });
 }
 
-export async function exportFinancialCsv(grid: HTMLRevoGridElement): Promise<void> {
+export async function exportFinancialCsv(
+  grid: HTMLRevoGridElement,
+): Promise<void> {
   const csv = (await getPivotPlugin(grid)).exportCsv({ bom: true });
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const url = URL.createObjectURL(
+    new Blob([csv], { type: 'text/csv;charset=utf-8' }),
+  );
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = 'pivot-visible-report.csv';
@@ -60,11 +93,15 @@ export async function exportFinancialCsv(grid: HTMLRevoGridElement): Promise<voi
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-export async function exportFinancialXlsx(grid: HTMLRevoGridElement): Promise<void> {
+export async function exportFinancialXlsx(
+  grid: HTMLRevoGridElement,
+): Promise<void> {
   const bytes = (await getPivotPlugin(grid)).exportXlsx();
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  }));
+  const url = URL.createObjectURL(
+    new Blob([bytes as BlobPart], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    }),
+  );
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = 'pivot-visible-report.xlsx';
@@ -73,7 +110,9 @@ export async function exportFinancialXlsx(grid: HTMLRevoGridElement): Promise<vo
 }
 
 /** Opens the browser's print dialog; Save as PDF uses its paginated output. */
-export async function printFinancialPivot(grid: HTMLRevoGridElement): Promise<void> {
+export async function printFinancialPivot(
+  grid: HTMLRevoGridElement,
+): Promise<void> {
   const table = (await getPivotPlugin(grid)).buildPrintTable();
   const frame = document.createElement('iframe');
   frame.title = 'Visible pivot result for printing';

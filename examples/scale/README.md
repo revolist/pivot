@@ -14,11 +14,11 @@ It starts with 10K rows; 100K and 1M are explicit choices.
 
 ## Where to change the code
 
-| Concern | File |
-| --- | --- |
-| Client entry and workload UI | `src/main.ts`, `src/scale-demo.ts` |
-| Dimensions and measures | `src/pivot-config.ts` |
-| Synthetic transaction generation | `src/data.ts` |
+| Concern                          | File                               |
+| -------------------------------- | ---------------------------------- |
+| Client entry and workload UI     | `src/main.ts`, `src/scale-demo.ts` |
+| Dimensions and measures          | `src/pivot-config.ts`              |
+| Synthetic transaction generation | `src/data.ts`                      |
 
 Change field names in the generator and config together.
 Keep model-event timing and cleanup in the mount functions;
@@ -35,7 +35,6 @@ Run `pnpm install`, then `pnpm dev` for the client workload demo. It runs entire
 The displayed timings distinguish generation, source/config assignment to `pivot-model-changed`, the following two animation frames, and a later layout interaction. The Pivot interval includes browser scheduling and plugin work; the animation frame interval is a paint estimate. Measurement limits appear in the metric tooltips. Compare runs on the same browser/device and note that the demonstration does not claim a speed advantage over another product.
 
 Run `pnpm test`, `pnpm typecheck`, and `pnpm build` to verify the standalone example. Source rows are generated locally; no imported user data or telemetry leaves the browser.
-
 
 ## Calculation policy
 

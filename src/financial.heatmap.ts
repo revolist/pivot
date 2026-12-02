@@ -13,7 +13,10 @@ interface FinancialHeatmapScale {
   positive: readonly [number, number, number];
 }
 
-const FINANCIAL_HEATMAP_SCALES: Record<FinancialHeatmapField, FinancialHeatmapScale> = {
+const FINANCIAL_HEATMAP_SCALES: Record<
+  FinancialHeatmapField,
+  FinancialHeatmapScale
+> = {
   Quantity: { sum: 12_500, point: 500, positive: [37, 99, 235] },
   Revenue: { sum: 4_400_000, point: 100_000, positive: [15, 255, 55] },
   'Gross Profit': { sum: 2_500_000, point: 60_000, positive: [22, 163, 74] },
@@ -33,8 +36,9 @@ export function createFinancialHeatmapCellProperties(
       return undefined;
     }
 
-    const isSum = column?.aggregator === 'sum'
-      || /\(sum\)\s*$/i.test(String(column?.name ?? ''));
+    const isSum =
+      column?.aggregator === 'sum' ||
+      /\(sum\)\s*$/i.test(String(column?.name ?? ''));
     const maximum = isSum ? scale.sum : scale.point;
     const intensity = Math.min(1, Math.sqrt(Math.abs(numeric) / maximum));
     const alpha = 0.045 + intensity * 0.205;

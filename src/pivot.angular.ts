@@ -17,11 +17,14 @@ import { RevoGrid, type DataType } from '@revolist/angular-datagrid';
 import type { PivotConfig, PivotChartRef } from '@revolist/pivot';
 import { currentTheme, observeCurrentTheme } from './shared/theme';
 import { loadContosoData } from './contoso-data';
+import { restoreActivePreset, restorePivotConfig } from './financial.analytics';
 import {
-  restoreActivePreset,
-  restorePivotConfig,
-} from './financial.analytics';
-import { exportFinancialCsv, exportFinancialXlsx, financialActionError, mountFinancialChart, printFinancialPivot } from './financial.actions';
+  exportFinancialCsv,
+  exportFinancialXlsx,
+  financialActionError,
+  mountFinancialChart,
+  printFinancialPivot,
+} from './financial.actions';
 import {
   FINANCIAL_COLUMNS,
   FINANCIAL_COLUMN_TYPES,
@@ -66,15 +69,39 @@ defineFinancialPivotHeaderElement();
           (financial-pivot-expanded-toggle)="expanded.set(!expanded())"
           (financial-pivot-action)="onAction($any($event).detail)"
         ></financial-pivot-header>
-        <div *ngIf="loading()" role="status" class="financial-pivot-header__question">Loading Contoso retail data…</div>
-        <div *ngIf="loadError()" role="alert" class="financial-pivot-header__question">{{ loadError() }}</div>
-        <div *ngIf="actionError()" role="alert" class="financial-pivot-header__question">{{ actionError() }}</div>
-        <div #chartContainer class="financial-pivot-chart" aria-label="Pivot chart" [hidden]="!chartVisible()"></div>
+        <div
+          *ngIf="loading()"
+          role="status"
+          class="financial-pivot-header__question"
+        >
+          Loading Contoso retail data…
+        </div>
+        <div
+          *ngIf="loadError()"
+          role="alert"
+          class="financial-pivot-header__question"
+        >
+          {{ loadError() }}
+        </div>
+        <div
+          *ngIf="actionError()"
+          role="alert"
+          class="financial-pivot-header__question"
+        >
+          {{ actionError() }}
+        </div>
+        <div
+          #chartContainer
+          class="financial-pivot-chart"
+          aria-label="Pivot chart"
+          [hidden]="!chartVisible()"
+        ></div>
 
-        <div class="financial-pivot-grid-view grow min-h-0 overflow-auto" [attr.aria-hidden]="chartVisible() ? 'true' : null">
-          <div
-            #gridHost class="pivot-grid-container h-full overflow-hidden"
-          >
+        <div
+          class="financial-pivot-grid-view grow min-h-0 overflow-auto"
+          [attr.aria-hidden]="chartVisible() ? 'true' : null"
+        >
+          <div #gridHost class="pivot-grid-container h-full overflow-hidden">
             <revo-grid
               #gridElement
               class="overflow-hidden skip-style h-full min-h-0 cell-border"
@@ -98,14 +125,28 @@ defineFinancialPivotHeaderElement();
           </div>
         </div>
       </div>
-      <aside class="financial-pivot-sidebar" [hidden]="!configuratorVisible()" [attr.aria-label]="chartVisible() ? 'Chart fields' : 'Pivot fields'">
-        <div #pivotSettingsMount class="financial-pivot-sidebar__mount" [hidden]="chartVisible()"></div>
-        <div #chartSettingsMount class="financial-pivot-sidebar__mount" [hidden]="!chartVisible()"></div>
+      <aside
+        class="financial-pivot-sidebar"
+        [hidden]="!configuratorVisible()"
+        [attr.aria-label]="chartVisible() ? 'Chart fields' : 'Pivot fields'"
+      >
+        <div
+          #pivotSettingsMount
+          class="financial-pivot-sidebar__mount"
+          [hidden]="chartVisible()"
+        ></div>
+        <div
+          #chartSettingsMount
+          class="financial-pivot-sidebar__mount"
+          [hidden]="!chartVisible()"
+        ></div>
       </aside>
     </div>
   `,
 })
-export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PivotShowcaseGridComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   @Input() chartTitle?: string;
   private initialPresetValue: FinancialPresetId = 'sales';
   @Input() set initialPreset(value: FinancialPresetId) {
@@ -128,26 +169,39 @@ export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDest
   readonly actionError = signal('');
 
   ngOnInit(): void {
-    if (this.suppliedRows) { this.loading.set(false); return; }
-    void loadContosoData().then((dataset) => {
-      if (this.disposed) return;
-      this.sourceRows.set(dataset.rows);
+    if (this.suppliedRows) {
       this.loading.set(false);
-    }).catch((error) => {
-      if (this.disposed) return;
-      this.loadError.set(`Could not load the Contoso dataset: ${error instanceof Error ? error.message : String(error)}`);
-      this.loading.set(false);
-    });
+      return;
+    }
+    void loadContosoData()
+      .then((dataset) => {
+        if (this.disposed) return;
+        this.sourceRows.set(dataset.rows);
+        this.loading.set(false);
+      })
+      .catch((error) => {
+        if (this.disposed) return;
+        this.loadError.set(
+          `Could not load the Contoso dataset: ${error instanceof Error ? error.message : String(error)}`,
+        );
+        this.loading.set(false);
+      });
   }
 
   @ViewChild('gridElement', { read: ElementRef })
   gridElement?: ElementRef<HTMLRevoGridElement & { pivot?: PivotConfig }>;
-  @ViewChild('gridHost', { read: ElementRef }) gridHost?: ElementRef<HTMLElement>;
+  @ViewChild('gridHost', { read: ElementRef })
+  gridHost?: ElementRef<HTMLElement>;
   private gridResizeObserver?: ResizeObserver;
   private fitColumns() {
     if (this.gridHost) {
       this.hostWidth.set(this.gridHost.nativeElement.clientWidth);
-      this.columnSize.set(financialPivotColumnSize(this.gridHost.nativeElement, this.pivotSignal()));
+      this.columnSize.set(
+        financialPivotColumnSize(
+          this.gridHost.nativeElement,
+          this.pivotSignal(),
+        ),
+      );
     }
   }
 
@@ -160,21 +214,28 @@ export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDest
   readonly pivotChartsUi = FINANCIAL_PIVOT_CHARTS_UI;
   readonly plugins = FINANCIAL_SHOWCASE_PLUGINS;
   readonly isDark = signal(currentTheme().isDark());
-  readonly theme = computed(() => this.isDark() ? 'darkCompact' : 'compact');
-  private readonly disconnectTheme = observeCurrentTheme((value) => this.isDark.set(value));
+  readonly theme = computed(() => (this.isDark() ? 'darkCompact' : 'compact'));
+  private readonly disconnectTheme = observeCurrentTheme((value) =>
+    this.isDark.set(value),
+  );
 
   readonly activePreset = signal<FinancialPresetId>(restoreActivePreset());
-  readonly pivotSignal = signal<PivotConfig>(restorePivotConfig(this.activePreset()));
+  readonly pivotSignal = signal<PivotConfig>(
+    restorePivotConfig(this.activePreset()),
+  );
   readonly configuratorVisible = signal(false);
   readonly configuratorMount = signal<HTMLElement | undefined>(undefined);
-  @ViewChild('pivotSettingsMount', { read: ElementRef }) pivotSettingsMount!: ElementRef<HTMLElement>;
-  @ViewChild('chartSettingsMount', { read: ElementRef }) chartSettingsMount!: ElementRef<HTMLElement>;
+  @ViewChild('pivotSettingsMount', { read: ElementRef })
+  pivotSettingsMount!: ElementRef<HTMLElement>;
+  @ViewChild('chartSettingsMount', { read: ElementRef })
+  chartSettingsMount!: ElementRef<HTMLElement>;
   readonly expanded = signal(false);
 
   readonly chartVisible = signal(false);
   private chart?: PivotChartRef;
 
-  @ViewChild('chartContainer', { read: ElementRef }) chartContainer?: ElementRef<HTMLElement>;
+  @ViewChild('chartContainer', { read: ElementRef })
+  chartContainer?: ElementRef<HTMLElement>;
 
   get headerState(): FinancialPivotHeaderState {
     return {
@@ -185,13 +246,15 @@ export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDest
     };
   }
 
-  readonly pivot = computed(() => applyFinancialPivotOptions(
-    this.pivotSignal(),
-    this.sourceRows(),
-    this.configuratorVisible() && !this.chartVisible(),
-    this.configuratorMount(),
-    this.hostWidth(),
-  ));
+  readonly pivot = computed(() =>
+    applyFinancialPivotOptions(
+      this.pivotSignal(),
+      this.sourceRows(),
+      this.configuratorVisible() && !this.chartVisible(),
+      this.configuratorMount(),
+      this.hostWidth(),
+    ),
+  );
 
   ngAfterViewInit(): void {
     this.configuratorMount.set(this.pivotSettingsMount.nativeElement);
@@ -224,13 +287,26 @@ export class PivotShowcaseGridComponent implements OnInit, AfterViewInit, OnDest
   async onAction(action: FinancialPivotAction) {
     this.actionError.set('');
     try {
-      if (action === 'export' && this.gridElement) await exportFinancialCsv(this.gridElement.nativeElement);
-      if (action === 'export-xlsx' && this.gridElement) await exportFinancialXlsx(this.gridElement.nativeElement);
-      if (action === 'print' && this.gridElement) await printFinancialPivot(this.gridElement.nativeElement);
+      if (action === 'export' && this.gridElement)
+        await exportFinancialCsv(this.gridElement.nativeElement);
+      if (action === 'export-xlsx' && this.gridElement)
+        await exportFinancialXlsx(this.gridElement.nativeElement);
+      if (action === 'print' && this.gridElement)
+        await printFinancialPivot(this.gridElement.nativeElement);
       if (action === 'chart') {
         this.chartVisible.set(!this.chartVisible());
-        if (this.chartVisible() && !this.chart && this.gridElement && this.chartContainer) {
-          this.chart = await mountFinancialChart(this.gridElement.nativeElement, this.chartContainer.nativeElement, this.chartSettingsMount.nativeElement, this.chartTitle);
+        if (
+          this.chartVisible() &&
+          !this.chart &&
+          this.gridElement &&
+          this.chartContainer
+        ) {
+          this.chart = await mountFinancialChart(
+            this.gridElement.nativeElement,
+            this.chartContainer.nativeElement,
+            this.chartSettingsMount.nativeElement,
+            this.chartTitle,
+          );
         }
       }
     } catch (error) {

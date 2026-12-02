@@ -19,7 +19,6 @@ Supported input: `.xlsx` and UTF-8 `.csv` with comma, semicolon or tab separator
 
 Limits: 10 MiB per file, 100,000 selected rows, 200 columns and 1 million worksheet cells. Large or unsupported files are rejected, never silently truncated. Raw workbook cells remain in memory so type choices can be corrected. No file contents are sent to a server or persisted. Original Excel formatting, merged-table reconstruction, joins and legacy `.xls` files are outside this demo.
 
-
 ## Calculation policy
 
 Imported type conversion and aggregate eligibility are separate. Empty numeric cells and malformed text must be reviewed under the chosen measure policy; a datatype label alone does not select strict aggregation. For new numeric reports, use the V2 numeric preset with invalid errors, scalar presets for value/distinct counts, and persist the execution pin. This demo does not change that policy merely by exporting CSV.

@@ -23,7 +23,9 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
   const title = document.createElement('h2');
   title.textContent = 'Pivot fields';
   const closeButton = createControl(document, 'button', { type: 'button' });
-  closeButton.className = controlAttributes('button', { class: 'rv-dialog__close financial-pivot-fields-drawer__close' }).class;
+  closeButton.className = controlAttributes('button', {
+    class: 'rv-dialog__close financial-pivot-fields-drawer__close',
+  }).class;
   closeButton.textContent = '×';
   closeButton.addEventListener('click', () => hide());
   closeButton.setAttribute('aria-label', 'Close fields');
@@ -32,7 +34,8 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
 
   const hint = document.createElement('p');
   hint.className = 'financial-pivot-fields-drawer__hint';
-  hint.textContent = 'Drag fields between Rows, Columns, Values, and Filters to change the report.';
+  hint.textContent =
+    'Drag fields between Rows, Columns, Values, and Filters to change the report.';
   const mountTo = document.createElement('div');
   mountTo.className = 'financial-pivot-fields-drawer__mount';
   const chartMountTo = document.createElement('div');
@@ -45,9 +48,11 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
     const theme = dark ? 'darkCompact' : 'compact';
     dialog.dataset.theme = theme;
     chartMountTo.dataset.theme = theme;
-    mountTo.querySelectorAll<HTMLRevoGridElement>('revo-grid').forEach((grid) => {
-      if (grid.theme !== theme) grid.theme = theme;
-    });
+    mountTo
+      .querySelectorAll<HTMLRevoGridElement>('revo-grid')
+      .forEach((grid) => {
+        if (grid.theme !== theme) grid.theme = theme;
+      });
   };
   const themeObserver = new MutationObserver(() => syncTheme());
   themeObserver.observe(mountTo, { childList: true, subtree: true });
@@ -67,8 +72,11 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
       const action = trigger?.dataset.action;
       const currentTrigger = trigger?.isConnected
         ? trigger
-        : [...document.querySelectorAll<HTMLElement>('financial-pivot-header [data-action]')]
-          .find((element) => element.dataset.action === action);
+        : [
+            ...document.querySelectorAll<HTMLElement>(
+              'financial-pivot-header [data-action]',
+            ),
+          ].find((element) => element.dataset.action === action);
       currentTrigger?.focus();
     });
   };
@@ -78,16 +86,20 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
       event.preventDefault();
       hide();
     } else if (event.key === 'Tab') {
-      const focusable = [...dialog.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      )].filter((element) => element.getClientRects().length > 0);
+      const focusable = [
+        ...dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((element) => element.getClientRects().length > 0);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault(); last.focus();
+        event.preventDefault();
+        last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault(); first.focus();
+        event.preventDefault();
+        first.focus();
       }
     }
   };
@@ -104,7 +116,7 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
       hint.hidden = chart;
       mountTo.hidden = chart;
       chartMountTo.hidden = !chart;
-      returnFocus = trigger ?? document.activeElement as HTMLElement;
+      returnFocus = trigger ?? (document.activeElement as HTMLElement);
       backdrop.hidden = false;
       dialog.hidden = false;
       dialog.inert = false;
@@ -122,4 +134,6 @@ export function createFinancialFieldsDrawer(onClose: () => void) {
   };
 }
 
-export type FinancialFieldsDrawer = ReturnType<typeof createFinancialFieldsDrawer>;
+export type FinancialFieldsDrawer = ReturnType<
+  typeof createFinancialFieldsDrawer
+>;

@@ -38,13 +38,21 @@ export interface ContosoData {
     selection: { years: number[]; sha256FirstByteLessThan: number };
     reportingCurrency: 'USD';
     latestCompleteYear: number;
-    totals: { quantity: number; revenueCents: number; costCents: number; profitCents: number };
+    totals: {
+      quantity: number;
+      revenueCents: number;
+      costCents: number;
+      profitCents: number;
+    };
   };
   rows: ContosoSale[];
 }
 
 export const CONTOSO_DATASET_ID = 'contoso-retail-v2';
-const ASSET_URL = new URL('./assets/contoso-retail-v2.json.gz', import.meta.url);
+const ASSET_URL = new URL(
+  './assets/contoso-retail-v2.json.gz',
+  import.meta.url,
+);
 let pending: Promise<ContosoData> | undefined;
 
 export function loadContosoData(): Promise<ContosoData> {
@@ -58,18 +66,26 @@ export function loadContosoData(): Promise<ContosoData> {
         const bytes = new Uint8Array(buffer);
         // Some hosts advertise Content-Encoding: gzip for .gz assets, so fetch
         // delivers decompressed JSON. Others deliver the gzip bytes directly.
-        const json = bytes[0] === 0x1f && bytes[1] === 0x8b
-          ? strFromU8(gunzipSync(bytes)) : strFromU8(bytes);
+        const json =
+          bytes[0] === 0x1f && bytes[1] === 0x8b
+            ? strFromU8(gunzipSync(bytes))
+            : strFromU8(bytes);
         const data = JSON.parse(json) as ContosoData;
-        if (data.version !== 2 || data.rows.length !== data.metadata.lineCount ||
-            data.metadata.reportingCurrency !== 'USD' ||
-            data.metadata.sourceLineCount < data.metadata.lineCount ||
-            data.metadata.sourceOrderCount < data.metadata.orderCount) {
+        if (
+          data.version !== 2 ||
+          data.rows.length !== data.metadata.lineCount ||
+          data.metadata.reportingCurrency !== 'USD' ||
+          data.metadata.sourceLineCount < data.metadata.lineCount ||
+          data.metadata.sourceOrderCount < data.metadata.orderCount
+        ) {
           throw new Error('Incompatible Contoso dataset');
         }
         return data;
       })
-      .catch((error) => { pending = undefined; throw error; });
+      .catch((error) => {
+        pending = undefined;
+        throw error;
+      });
   }
   return pending;
 }

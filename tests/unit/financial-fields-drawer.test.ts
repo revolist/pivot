@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createFinancialFieldsDrawer, type FinancialFieldsDrawer } from '../../src/financial-fields-drawer';
+import {
+  createFinancialFieldsDrawer,
+  type FinancialFieldsDrawer,
+} from '../../src/financial-fields-drawer';
 
 let drawer: FinancialFieldsDrawer | undefined;
 beforeEach(() => {
@@ -18,10 +21,14 @@ afterEach(() => {
 
 it('creates an accessible close button using published Pro exports', () => {
   let closes = 0;
-  drawer = createFinancialFieldsDrawer(() => { closes += 1; });
+  drawer = createFinancialFieldsDrawer(() => {
+    closes += 1;
+  });
   drawer.show();
   const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
-  const close = dialog.querySelector<HTMLButtonElement>('button[aria-label="Close fields"]')!;
+  const close = dialog.querySelector<HTMLButtonElement>(
+    'button[aria-label="Close fields"]',
+  )!;
   expect(close).not.toBeNull();
   expect(close.type).toBe('button');
   expect(document.activeElement).toBe(close);

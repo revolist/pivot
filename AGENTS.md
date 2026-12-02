@@ -23,7 +23,6 @@ The committed registry and exact trial aliases need no authentication token.
 - Client scale: `examples/scale/src/scale-demo.ts` owns measurements/lifecycle;
   `data.ts` owns generation; `pivot-config.ts` owns config.
 
-
 ## Keep adaptations small and runnable
 
 Use installed public exports/types for Pivot, Pro and Core; do not invent APIs

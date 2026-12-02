@@ -22,13 +22,16 @@ function mix(value: number): number {
 }
 
 export function makeScaleRow(index: number): ScaleRow {
-  if (!Number.isSafeInteger(index) || index < 0) throw new RangeError('index must be a nonnegative safe integer');
+  if (!Number.isSafeInteger(index) || index < 0)
+    throw new RangeError('index must be a nonnegative safe integer');
   const random = mix(index);
   const quarter = index % 4;
   const category = CATEGORIES[(random >>> 11) % CATEGORIES.length];
   const cents = 12000 + (random % 88000) + (quarter === 3 ? 18000 : 0);
-  const costRate = category === 'Hardware' ? 0.82 : category === 'Support' ? 0.45 : 0.62;
-  const costCents = Math.round(cents * costRate) + (index % 17 === 0 ? 30000 : 0);
+  const costRate =
+    category === 'Hardware' ? 0.82 : category === 'Support' ? 0.45 : 0.62;
+  const costCents =
+    Math.round(cents * costRate) + (index % 17 === 0 ? 30000 : 0);
   return {
     id: `S-${String(index + 1).padStart(7, '0')}`,
     region: REGIONS[(random >>> 2) % REGIONS.length],
@@ -49,15 +52,20 @@ export function generateScaleRows(count: number): ScaleRow[] {
 }
 
 /** Yields between chunks so the large opt-in workload does not lock controls for one long task. */
-export async function generateScaleRowsAsync(count: number, chunkSize = 10_000): Promise<ScaleRow[]> {
+export async function generateScaleRowsAsync(
+  count: number,
+  chunkSize = 10_000,
+): Promise<ScaleRow[]> {
   if (!Number.isSafeInteger(count) || count < 0 || count > 1_000_000) {
     throw new RangeError('count must be between 0 and 1,000,000');
   }
   const rows: ScaleRow[] = [];
   for (let offset = 0; offset < count; offset += chunkSize) {
     const end = Math.min(offset + chunkSize, count);
-    for (let index = offset; index < end; index++) rows.push(makeScaleRow(index));
-    if (end < count) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    for (let index = offset; index < end; index++)
+      rows.push(makeScaleRow(index));
+    if (end < count)
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
   }
   return rows;
 }

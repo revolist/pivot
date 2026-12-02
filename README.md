@@ -65,7 +65,10 @@ import '@revolist/pivot/styles.css';
 defineCustomElements();
 
 const pivot: PivotConfig = {
-  dimensions: ['country', 'year', 'sales'].map(prop => ({ prop, name: prop })),
+  dimensions: ['country', 'year', 'sales'].map((prop) => ({
+    prop,
+    name: prop,
+  })),
   rows: ['country'],
   columns: ['year'],
   values: [{ prop: 'sales', aggregator: 'sum' }],
@@ -91,12 +94,12 @@ grid.source = [
 
 The component uses the same configuration model across supported frameworks.
 
-| Framework | Integration source | Start command |
-| --- | --- | --- |
-| Vanilla TypeScript | [`src/pivot.ts`](./src/pivot.ts) | `pnpm dev` |
-| React | [`src/pivot.react.tsx`](./src/pivot.react.tsx) | `pnpm dev:react` |
-| Vue 3 | [`src/pivot.vue`](./src/pivot.vue) | `pnpm dev:vue` |
-| Angular | [`src/pivot.angular.ts`](./src/pivot.angular.ts) | `pnpm dev:angular` |
+| Framework          | Integration source                               | Start command      |
+| ------------------ | ------------------------------------------------ | ------------------ |
+| Vanilla TypeScript | [`src/pivot.ts`](./src/pivot.ts)                 | `pnpm dev`         |
+| React              | [`src/pivot.react.tsx`](./src/pivot.react.tsx)   | `pnpm dev:react`   |
+| Vue 3              | [`src/pivot.vue`](./src/pivot.vue)               | `pnpm dev:vue`     |
+| Angular            | [`src/pivot.angular.ts`](./src/pivot.angular.ts) | `pnpm dev:angular` |
 
 Build all integrations with `pnpm build:frameworks`.
 
@@ -122,10 +125,10 @@ example](https://pivot.rv-grid.com/demo/) without running the repository.
 
 The focused Pivot examples are owned by this repository:
 
-| Example | Source | Start command |
-| --- | --- | --- |
+| Example            | Source                                          | Start command                        |
+| ------------------ | ----------------------------------------------- | ------------------------------------ |
 | Support operations | [`examples/operations`](./examples/operations/) | `pnpm --dir examples/operations dev` |
-| Client scale | [`examples/scale`](./examples/scale/) | `pnpm --dir examples/scale dev` |
+| Client scale       | [`examples/scale`](./examples/scale/)           | `pnpm --dir examples/scale dev`      |
 
 Run `pnpm install` at the repository root first.
 
@@ -134,13 +137,13 @@ Run `pnpm install` at the repository root first.
 Start with the entry or component, then edit the data or configuration module
 for the part you want to change. Framework wrappers reuse those modules.
 
-| Demo | Local URL after starting its app | UI / entry | Data and configuration |
-| --- | --- | --- | --- |
-| Main Pivot | `/` | `src/pivot.vue` or `src/pivot.ts` | `src/contoso-data.ts`, `src/financial.pivot.ts` |
-| Financial analysis | `/financial.html` | `src/financial-demo.vue` | Same model, initially selects the Profit preset |
-| Charts dashboard | `/charts.html` | `src/charts-dashboard.vue` | `src/charts-dashboard.model.ts` |
-| Ticket investigation | `/` in Operations | `examples/operations/src/OperationsPivot.vue` | `tickets.ts`, `pivot.ts` in the same directory |
-| Client scale | `/` in Scale | `examples/scale/src/scale-demo.ts` | `data.ts`, `pivot-config.ts` in the same directory |
+| Demo                 | Local URL after starting its app | UI / entry                                    | Data and configuration                             |
+| -------------------- | -------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| Main Pivot           | `/`                              | `src/pivot.vue` or `src/pivot.ts`             | `src/contoso-data.ts`, `src/financial.pivot.ts`    |
+| Financial analysis   | `/financial.html`                | `src/financial-demo.vue`                      | Same model, initially selects the Profit preset    |
+| Charts dashboard     | `/charts.html`                   | `src/charts-dashboard.vue`                    | `src/charts-dashboard.model.ts`                    |
+| Ticket investigation | `/` in Operations                | `examples/operations/src/OperationsPivot.vue` | `tickets.ts`, `pivot.ts` in the same directory     |
+| Client scale         | `/` in Scale                     | `examples/scale/src/scale-demo.ts`            | `data.ts`, `pivot-config.ts` in the same directory |
 
 The root app serves Main, Financial and Charts together on Vite's printed URL
 (normally port 5173). Focused apps also default to 5173; start one at a time
@@ -197,7 +200,6 @@ preserves evaluator guards and filtering behavior, and leaves corrected bundles
 unchanged. `pnpm test:trial-compatibility` checks the repair against both installed
 artifacts and rejects unexpected shapes. Remove this compatibility plugin when
 upgrading to a corrected trial release. No runtime prototype patch is installed.
-
 
 ## Calculation policy
 
