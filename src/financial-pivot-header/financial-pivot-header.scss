@@ -97,7 +97,11 @@ financial-pivot-header {
   line-height: 16px;
 }
 .financial-pivot-header__menu { position: relative; }
-.financial-pivot-header__menu summary { list-style: none; }
+.financial-pivot-header__menu summary {
+  list-style: none;
+  background: transparent;
+  color: inherit;
+}
 .financial-pivot-header__menu summary::-webkit-details-marker { display: none; }
 .financial-pivot-header__menu-items {
   // Escape the scrollable report workspace when opening above the toolbar.
