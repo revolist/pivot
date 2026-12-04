@@ -303,7 +303,7 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .operations-demo {
   --ops-ink: #242424;
   --ops-muted: #606060;
@@ -318,14 +318,14 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
   font:
     14px/1.45 system-ui,
     sans-serif;
-}
-.operations-demo.is-dark {
-  --ops-ink: #e8e8e8;
-  --ops-muted: #b5b5b5;
-  --ops-card: #242424;
-  --ops-input: #2d2d2d;
-  --ops-border: #404040;
-  --ops-accent: var(--rv-ui-accent, #087f68);
+  &.is-dark {
+    --ops-ink: #e8e8e8;
+    --ops-muted: #b5b5b5;
+    --ops-card: #242424;
+    --ops-input: #2d2d2d;
+    --ops-border: #404040;
+    --ops-accent: var(--rv-ui-accent, #087f68);
+  }
 }
 .page-header,
 .controls,
@@ -341,23 +341,23 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 16px;
-}
-.page-header h1 {
-  margin: 2px 0 6px;
-  font-size: clamp(25px, 2.6vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-.page-header p {
-  max-width: 780px;
-  margin: 0;
-  color: var(--ops-muted);
-}
-.page-header a {
-  margin-top: 8px;
-  color: var(--ops-accent);
-  font-weight: 650;
-  white-space: nowrap;
+  & h1 {
+    margin: 2px 0 6px;
+    font-size: clamp(25px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  & p {
+    max-width: 780px;
+    margin: 0;
+    color: var(--ops-muted);
+  }
+  & a {
+    margin-top: 8px;
+    color: var(--ops-accent);
+    font-weight: 650;
+    white-space: nowrap;
+  }
 }
 .eyebrow {
   color: var(--ops-accent) !important;
@@ -405,18 +405,18 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
   gap: 10px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--ops-border);
-}
-.panel-heading h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 16px;
-  line-height: 1.3;
-}
-.panel-heading p {
-  margin: 2px 0 0;
-  color: var(--ops-muted);
-  font-size: 12px;
+  & h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  & p {
+    margin: 2px 0 0;
+    color: var(--ops-muted);
+    font-size: 12px;
+  }
 }
 .pivot-panel > :is(.pivot-grid, .pivot-plugin) {
   display: flex;
@@ -473,17 +473,17 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
   }
   .page-header {
     display: block;
-  }
-  .page-header a {
-    display: inline-block;
-    margin-top: 9px;
+    & a {
+      display: inline-block;
+      margin-top: 9px;
+    }
   }
   .scope-field {
     width: 100%;
     justify-content: space-between;
-  }
-  .scope-field :deep(.rv-select) {
-    min-width: 158px;
+    & :deep(.rv-select) {
+      min-width: 158px;
+    }
   }
   .panel-heading {
     align-items: flex-start;
@@ -491,9 +491,9 @@ function onDetailPageChange(event: CustomEvent<PageChangeEvent>) {
   }
   .detail-actions {
     width: 100%;
-  }
-  .detail-actions button {
-    flex: 1;
+    & button {
+      flex: 1;
+    }
   }
   .pivot-panel > :is(.pivot-grid, .pivot-plugin) {
     min-height: 410px;

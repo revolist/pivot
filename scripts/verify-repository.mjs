@@ -166,8 +166,8 @@ for (const relative of verifyMedia
 
 const forbidden = [
   '../../composables/',
-  "'../../demo-host.css'",
-  '"../../demo-host.css"',
+  "'../../demo-host.scss'",
+  '"../../demo-host.scss"',
   '../../../styles/',
   '../../../../packages/',
   '"latest"',

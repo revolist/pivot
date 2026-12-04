@@ -1,4 +1,4 @@
-import '../demo-host.css';
+import '../demo-host.scss';
 import '@revolist/pivot/styles.css';
 import { mountChartsDemo } from './charts-mount';
 

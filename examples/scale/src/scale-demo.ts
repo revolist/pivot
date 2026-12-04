@@ -18,7 +18,7 @@ import { generateScaleRowsAsync } from './data';
 import { createScalePivotConfig } from './pivot-config';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
-import './style.css';
+import './style.scss';
 
 defineCustomElements();
 

@@ -1,6 +1,6 @@
-import '../demo-host.css';
-import './standalone-demo-shell.css';
-import './pivot-demo-shell.css';
+import '../demo-host.scss';
+import './standalone-demo-shell.scss';
+import './pivot-demo-shell.scss';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
 import { bootstrap } from './pivot-entry';

@@ -27,7 +27,7 @@ Adapt your ticket fields in `tickets.ts` and `pivot.ts` together. Keep unresolve
 resolution hours blank so averages count only resolved tickets. All hosts share
 the Vue workspace, which owns filtering and inspection; copy its supporting
 files and styles rather than one wrapper alone.
-The standalone entry point `main.ts` imports the repository's `demo-host.css`
+The standalone entry point `main.ts` imports the repository's `demo-host.scss`
 for page sizing. Embedded framework hosts use their application's page styles;
 the shared mount module imports only component styles.
 

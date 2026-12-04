@@ -163,7 +163,7 @@
               :show-range-inputs="true"
               from-aria-label="First data row"
               to-aria-label="Last data row"
-              :on-range-change="changeDataRange"
+              @range-change="changeDataRange"
             />
           </div>
         </div>
@@ -434,7 +434,7 @@ import {
   suggestReport,
 } from './import.model';
 import { LIMITS, type Field, type Matrix, type Workbook } from './import.types';
-import './style.css';
+import './style.scss';
 
 const step = ref(1),
   error = ref(''),

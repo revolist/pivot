@@ -1,4 +1,4 @@
-import '../../../demo-host.css';
+import '../../../demo-host.scss';
 import { mountOperationsDemo } from './operations-demo';
 
 const app = document.querySelector<HTMLElement>('#app');
