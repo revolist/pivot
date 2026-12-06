@@ -45,8 +45,8 @@ importers:
         specifier: npm:@revolist/rv-pro-trial@4.6.1
         version: '@revolist/rv-pro-trial@4.6.1'
       '@revolist/ui':
-        specifier: 4.5.2
-        version: 4.5.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
+        specifier: 4.6.1
+        version: 4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
       '@revolist/vue3-datagrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -143,8 +143,8 @@ importers:
         specifier: npm:@revolist/rv-pro-trial@4.6.1
         version: '@revolist/rv-pro-trial@4.6.1'
       '@revolist/ui':
-        specifier: 4.5.2
-        version: 4.5.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
+        specifier: 4.6.1
+        version: 4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
       '@revolist/vue3-datagrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -195,8 +195,8 @@ importers:
         specifier: npm:@revolist/rv-pro-trial@4.6.1
         version: '@revolist/rv-pro-trial@4.6.1'
       '@revolist/ui':
-        specifier: 4.5.2
-        version: 4.5.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
+        specifier: 4.6.1
+        version: 4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
       '@revolist/vue3-datagrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -235,8 +235,8 @@ importers:
         specifier: npm:@revolist/rv-pro-trial@4.6.1
         version: '@revolist/rv-pro-trial@4.6.1'
       '@revolist/ui':
-        specifier: 4.5.2
-        version: 4.5.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
+        specifier: 4.6.1
+        version: 4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))
       preact:
         specifier: 10.29.1
         version: 10.29.1
@@ -1799,6 +1799,9 @@ packages:
     resolution: {integrity: sha512-5ftc0YLLiI61WNEJv4mOGUlFROw7Teq1/uBZVuSAh18BYXEdx4wJBoAdeeLkXkFlXYSCvXap9UgkvQJua6YEKw==, tarball: https://trial.rv-grid.com/@revolist/charts-trial/-/6ce4ec0d2049543adef062e240e30e382720e22e}
     peerDependencies:
       '@revolist/revogrid': 4.32.6
+    peerDependenciesMeta:
+      '@revolist/revogrid':
+        optional: true
 
   '@revolist/pivot-trial@4.6.1':
     resolution: {integrity: sha512-SMyH3kCunSqi1/6xkeuM+8hV48oi/e/yfbWHoy76TS5rvBrfCPCmmhiKz9dOEjpEOquCtmbMvi4EMIQGXIXgGg==, tarball: https://trial.rv-grid.com/@revolist/pivot-trial/-/4fc1e2c04cb857ce54c8ce6ee19f8ee67650a3cc}
@@ -1806,6 +1809,13 @@ packages:
       '@angular/core': '>=22.2.0'
       react: '>=18'
       vue: ^3.5.0
+    peerDependenciesMeta:
+      '@angular/core':
+        optional: true
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@revolist/react-datagrid@4.32.6':
     resolution: {integrity: sha512-1aNMFYGVrpqhPJRBKgTS0aBrNSeePBqrtcoU96EQ+Bb1LxYwK3nXwEpihnNiNf2jUOPtmNZhAEpb492iO8FGCg==}
@@ -1819,8 +1829,8 @@ packages:
   '@revolist/rv-pro-trial@4.6.1':
     resolution: {integrity: sha512-hbv7zVmaCk7pG44O1zJnBoHxHWRNIJ9UkmiNAKspfYbTZhzdmzuY1WcjYShEnvHa1AVe0Y4TyGOtKDKUgbNdMA==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/1aaa111d2cc82bae557ac4aa289ce23a5b472656}
 
-  '@revolist/ui@4.5.2':
-    resolution: {integrity: sha512-68Lv5RNW6Kj3fIQDuKt44UKffOJBN9xuhPVdwp1mRZWKM+uRhH9f9Cr9+3EUGK9ESQfUTBIMIxT9auLdFFxnRw==}
+  '@revolist/ui@4.6.1':
+    resolution: {integrity: sha512-ZIVQG+rPexF4kD0VHc/Y6PkNLCmPL+BAstLu+wuG5vni6hzefRFfUVy+FqSE+g7OSo/TTeXl5x4FfKL/byzTzw==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -5071,19 +5081,19 @@ snapshots:
 
   '@revolist/charts-trial@4.6.1(@revolist/revogrid@4.32.6)':
     dependencies:
-      '@revolist/revogrid': 4.32.6
       '@tanstack/query-core': 5.104.5
       d3-shape: 3.2.0
       fflate: 0.8.3
       happy-dom: 21.0.4
       preact: 10.29.1
+    optionalDependencies:
+      '@revolist/revogrid': 4.32.6
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
   '@revolist/pivot-trial@4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))':
     dependencies:
-      '@angular/core': 22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1)
       '@fortawesome/fontawesome-free': 7.3.1
       '@revolist/charts-trial': 4.6.1(@revolist/revogrid@4.32.6)
       '@revolist/revogrid': 4.32.6
@@ -5091,6 +5101,8 @@ snapshots:
       '@tanstack/query-core': 5.104.5
       fflate: 0.8.3
       preact: 10.29.1
+    optionalDependencies:
+      '@angular/core': 22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1)
       react: 18.3.1
       vue: 3.5.40(typescript@6.0.3)
     transitivePeerDependencies:
@@ -5113,7 +5125,7 @@ snapshots:
       '@revolist/revogrid': 4.32.6
       write-excel-file: 4.1.1
 
-  '@revolist/ui@4.5.2(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))':
+  '@revolist/ui@4.6.1(@angular/core@22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1))(pdfjs-dist@6.5.438)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.40(typescript@6.0.3))':
     optionalDependencies:
       '@angular/core': 22.2.0(@angular/compiler@22.2.0)(rxjs@7.8.2)(zone.js@0.15.1)
       pdfjs-dist: 6.5.438
