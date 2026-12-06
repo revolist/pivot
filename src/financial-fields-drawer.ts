@@ -4,9 +4,10 @@ import { currentTheme, observeCurrentTheme } from './shared/theme';
 
 /** Application-owned overlay for the Pivot configurator's public `mountTo` target. */
 export function createFinancialFieldsDrawer(onClose: () => void) {
-  const backdrop = document.createElement('button');
-  backdrop.type = 'button';
-  backdrop.className = 'financial-pivot-fields-backdrop';
+  const backdrop = createControl(document, 'button', {
+    class: 'financial-pivot-fields-backdrop',
+    unstyled: true,
+  });
   backdrop.setAttribute('aria-label', 'Close pivot fields');
   backdrop.hidden = true;
 
