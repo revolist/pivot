@@ -18,7 +18,7 @@
     "@revolist/vue3-datagrid": "4.32.6",
     "read-excel-file": "9.2.0",
     "vue": "3.5.40",
-    "@revolist/ui": "4.6.2",
+    "@revolist/ui": "4.6.3",
     "preact": "10.29.1"
   },
   "devDependencies": {
