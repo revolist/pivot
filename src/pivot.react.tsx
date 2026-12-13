@@ -5,7 +5,6 @@ import {
   useRef,
   useState,
   type DetailedHTMLProps,
-  type HTMLAttributes,
 } from 'react';
 import { RevoGrid, type DataType } from '@revolist/react-datagrid';
 import type { PivotConfig, PivotChartRef } from '@revolist/pivot';
@@ -92,7 +91,7 @@ function PivotShowcase({
   const [columnSize, setColumnSize] = useState(128);
   const [hostWidth, setHostWidth] = useState(0);
   const chartContainer = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<PivotChartRef>();
+  const chartRef = useRef<PivotChartRef | null>(null);
 
   const pivot = useMemo(
     () =>
