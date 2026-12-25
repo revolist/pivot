@@ -33,7 +33,7 @@ project and install the trial packages under the production import names:
 
 ```bash
 pnpm config set @revolist:registry https://trial.rv-grid.com --location=project
-pnpm add @revolist/revogrid@4.32.4 @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.2 @revolist/pivot@npm:@revolist/pivot-trial@4.13.2
+pnpm add @revolist/revogrid@4.32.4 @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.4 @revolist/pivot@npm:@revolist/pivot-trial@4.13.4
 ```
 
 ### Pro
@@ -43,7 +43,7 @@ packages. Source imports stay unchanged.
 
 ```bash
 pnpm config delete @revolist:registry --location=project
-pnpm add @revolist/revogrid@4.32.4 @revolist/revogrid-pro@4.13.2 @revolist/pivot@4.13.2
+pnpm add @revolist/revogrid@4.32.4 @revolist/revogrid-pro@4.13.4 @revolist/pivot@4.13.4
 ```
 
 ## Chart settings compatibility
