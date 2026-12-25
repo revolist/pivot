@@ -74,6 +74,23 @@
   min-width: 120px;
 }
 
+.dashboard-section-link {
+  display: inline-flex;
+  min-height: var(--rv-control-height, 37px);
+  align-items: center;
+  color: var(--dash-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dashboard-section-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.dashboard-charts:focus-visible {
+  outline: 2px solid var(--dash-accent-text);
+  outline-offset: -2px;
+}
+
 .dashboard-summary {
   display: flex;
   align-items: center;
@@ -150,7 +167,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  min-height: 590px;
+  height: 360px;
 }
 .dashboard-grid {
   flex: 1;
