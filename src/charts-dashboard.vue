@@ -68,6 +68,9 @@
         @click="toggleFields"
         >Fields</Button
       >
+      <a class="dashboard-section-link" href="#pivot-dashboard-charts">
+        View linked charts ↓
+      </a>
       <div class="dashboard-summary" aria-live="polite">
         <span
           >{{ filteredRows.length.toLocaleString() }} filtered lines ·
@@ -80,8 +83,36 @@
     <p v-if="loadError" role="alert">{{ loadError }}</p>
 
     <div class="dashboard-layout">
+      <section
+        id="pivot-dashboard-report"
+        class="dashboard-card dashboard-report"
+        aria-label="Pivot report"
+      >
+        <div ref="gridHost" class="dashboard-grid">
+          <RevoGrid
+            hide-attribution
+            range
+            resize
+            readonly
+            :source="rows"
+            :columns="CHARTS_COLUMNS"
+            :colSize="columnSize"
+            :pivot.prop="pivot"
+            :pivot-charts.prop="dashboardCharts"
+            :pivot-charts-ui.prop="FINANCIAL_PIVOT_CHARTS_UI"
+            :column-types="FINANCIAL_COLUMN_TYPES"
+            :plugins="dashboardPlugins"
+            :theme="isDark ? 'darkCompact' : 'compact'"
+            @pivot-config-update="onConfigUpdate"
+          />
+        </div>
+      </section>
       <div
+        id="pivot-dashboard-charts"
         class="dashboard-charts"
+        role="region"
+        aria-label="Linked charts"
+        tabindex="-1"
         :style="{ '--dashboard-chart-height': `${comparisonHeight}px` }"
       >
         <section class="dashboard-card" aria-label="Quarterly revenue chart">
@@ -133,29 +164,6 @@
           {{ chartError }}
         </p>
       </div>
-      <section
-        class="dashboard-card dashboard-report"
-        aria-label="Pivot report"
-      >
-        <div ref="gridHost" class="dashboard-grid">
-          <RevoGrid
-            hide-attribution
-            range
-            resize
-            readonly
-            :source="rows"
-            :columns="CHARTS_COLUMNS"
-            :colSize="columnSize"
-            :pivot.prop="pivot"
-            :pivot-charts.prop="dashboardCharts"
-            :pivot-charts-ui.prop="FINANCIAL_PIVOT_CHARTS_UI"
-            :column-types="FINANCIAL_COLUMN_TYPES"
-            :plugins="dashboardPlugins"
-            :theme="isDark ? 'darkCompact' : 'compact'"
-            @pivot-config-update="onConfigUpdate"
-          />
-        </div>
-      </section>
     </div>
   </section>
 </template>
