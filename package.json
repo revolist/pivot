@@ -41,7 +41,8 @@
     "media:verify": "node scripts/verify-repository.mjs --media",
     "media:inspect": "pnpm build && node scripts/record-media.mjs --inspect",
     "media:record": "pnpm build && node scripts/record-media.mjs",
-    "test:trial-compatibility": "node --test scripts/trial-filter-identity.test.mjs"
+    "test:trial-compatibility": "node --test scripts/trial-filter-identity.test.mjs",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc --runExternalCode --noEmit -p tsconfig.check.json"
   },
   "dependencies": {
     "@angular/common": "22.2.0",
@@ -82,7 +83,8 @@
     "typescript": "6.0.3",
     "vite": "8.2.1",
     "vitest": "4.1.10",
-    "vue-tsc": "^3.2.0"
+    "vue-tsc": "^3.2.0",
+    "@typescript/native": "npm:typescript@7.1.2"
   },
   "pnpm": {
     "overrides": {

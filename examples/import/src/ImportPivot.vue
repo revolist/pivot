@@ -137,7 +137,8 @@
           <label
             >Header row<input
               v-rv-control
-              v-model.number="headerRow"
+              :value="headerRow"
+              @input="updateHeaderRow"
               type="number"
               min="1"
               :max="Math.max(1, cells.length - 1)"
@@ -474,6 +475,11 @@ const dropdownConfig = (ariaLabel: string) => ({
 const cells = computed<Matrix>(
   () => workbook.value?.sheets[sheetIndex.value]?.cells ?? [],
 );
+function updateHeaderRow(event: Event) {
+  const value = (event.target as HTMLInputElement).valueAsNumber;
+  if (Number.isFinite(value)) headerRow.value = value;
+}
+
 const inspectionError = ref('');
 const table = computed(() => {
   try {
