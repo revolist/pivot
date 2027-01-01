@@ -2,11 +2,12 @@
   <div
     class="financial-pivot-showcase grow flex flex-col gap-2 h-full box-border"
     :class="{ 'financial-pivot-showcase--chart': chartVisible }"
-    :data-expanded="expanded"
+    v-bind="{ 'data-expanded': expanded }"
     @keydown.esc="onWorkspaceEscape"
   >
     <div class="financial-pivot-main">
-      <financial-pivot-header
+      <component
+        :is="FINANCIAL_PIVOT_HEADER_TAG"
         :state.prop="headerState"
         @financial-pivot-preset-select="onPresetSelect"
         @financial-pivot-configurator-toggle="toggleFields"
@@ -128,6 +129,7 @@ import {
   type FinancialPresetId,
 } from './financial.pivot';
 import {
+  FINANCIAL_PIVOT_HEADER_TAG,
   defineFinancialPivotHeaderElement,
   type FinancialPivotAction,
   type FinancialPivotHeaderState,

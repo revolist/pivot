@@ -57,8 +57,8 @@
           :value="rowField"
           :options="rowOptions"
           role="radiogroup"
-          aria-label="Compare"
-          @update:model-value="updateRows"
+          ariaLabel="Compare"
+          @change="updateRows"
         />
       </div>
       <Button @click="reset">Reset report</Button>
@@ -239,7 +239,7 @@ const brandControl = computed(() =>
 const rowOptions = [
   { value: 'Country', label: 'Countries' },
   { value: 'Category', label: 'Categories' },
-];
+] satisfies { value: DashboardRows; label: string }[];
 const yearOptions = computed(() =>
   filterOptions('All years', ['2025', '2024'], yearControl.value),
 );
@@ -380,8 +380,10 @@ function updateFilter(field: 'Year' | 'Brand', value: string) {
   pivotConfig.value = updateDashboardFilter(pivotConfig.value, field, value);
 }
 
-function updateRows(field: DashboardRows) {
-  pivotConfig.value = { ...pivotConfig.value, rows: [field] };
+function updateRows(value: string | number) {
+  const option = rowOptions.find((entry) => entry.value === value);
+  if (!option) return;
+  pivotConfig.value = { ...pivotConfig.value, rows: [option.value] };
 }
 
 function toggleFields(event: MouseEvent) {

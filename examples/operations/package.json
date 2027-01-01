@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --configLoader runner --mode vue",
     "build": "vite build --configLoader runner --mode vue",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --runExternalCode --noEmit -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -20,8 +20,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
-    "typescript": "~6.0.3",
+    "typescript": "7.1.2",
     "vite": "^6.3.5",
-    "vue-tsc": "^3.2.0"
+    "@vue/content-mapper": "4.0.0-alpha.0"
   }
 }
