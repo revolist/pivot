@@ -23,12 +23,13 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22.22.3
       - name: Install dependencies
-        run: pnpm install --no-lockfile
+        run: pnpm "--config.user-agent=rv-grid-ci/1 rv-grid-statistics-exclude/1" install --frozen-lockfile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_USER_AGENT: "npm/{npm-version} node/{node-version} {platform} {arch} rv-grid-statistics-exclude/1"
+      - name: Check TypeScript and Vue
+        run: pnpm --include-workspace-root -r typecheck
       - name: Validate repository and examples
         run: pnpm test
       - name: Build framework examples

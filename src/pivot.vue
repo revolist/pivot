@@ -29,13 +29,13 @@
             range
             resize
             filter
-            :multi-row-header.prop="FINANCIAL_MULTI_ROW_HEADER"
+            :multi-row-header.prop.camel="FINANCIAL_MULTI_ROW_HEADER"
             :colSize="columnSize"
             :source="rows"
             :columns="FINANCIAL_COLUMNS"
             :pivot.prop="pivot"
-            :pivot-charts.prop="FINANCIAL_PIVOT_CHARTS"
-            :pivot-charts-ui.prop="FINANCIAL_PIVOT_CHARTS_UI"
+            :pivot-charts.prop.camel="FINANCIAL_PIVOT_CHARTS"
+            :pivot-charts-ui.prop.camel="FINANCIAL_PIVOT_CHARTS_UI"
             :theme="isDark ? 'darkCompact' : 'compact'"
             :plugins="plugins"
             :column-types="columnTypes"
@@ -55,7 +55,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGrid from './pivot-grid.vue-props';
 import type { PivotConfig, PivotChartRef } from '@revolist/pivot';
 import { currentTheme, observeCurrentTheme } from './shared/theme';
 import { loadContosoData } from './contoso-data';

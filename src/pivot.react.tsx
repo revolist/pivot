@@ -4,10 +4,13 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentProps,
+  type ComponentType,
   type DetailedHTMLProps,
   type HTMLAttributes,
 } from 'react';
-import { RevoGrid, type DataType } from '@revolist/react-datagrid';
+import { RevoGrid as RevoGridComponent, type DataType } from '@revolist/react-datagrid';
+import type { PivotGridProps } from './pivot-grid-props';
 import type { PivotConfig, PivotChartRef } from '@revolist/pivot';
 import './financial-pivot-header/financial-pivot-header.scss';
 import { currentTheme, observeCurrentTheme } from './shared/theme';
@@ -41,6 +44,9 @@ import {
 } from './financial-pivot-header/financial-pivot-header';
 
 defineFinancialPivotHeaderElement();
+
+type GridProps = ComponentProps<typeof RevoGridComponent> & PivotGridProps;
+const RevoGrid = RevoGridComponent as ComponentType<GridProps>;
 
 declare module 'react' {
   namespace JSX {

@@ -53,7 +53,7 @@
     <section v-else class="import-explore" aria-label="Pivot workspace">
       <div class="import-report-body">
         <section class="import-results" aria-label="Report results">
-          <div class="import-report-toolbar"><SegmentedSwitch class="import-view-tabs" :value="activeView" :options="views" role="tablist" aria-label="Data view"
+          <div class="import-report-toolbar"><SegmentedSwitch class="import-view-tabs" :value="activeView" :options="views" role="tablist" ariaLabel="Data view"
             @update:model-value="value => changeView(value as View)" /><div><Button type="button" class="import-btn import-fields-toggle" :aria-expanded="fieldsOpen" @click="openFields"><ImportIcon name="fields" /> Fields</Button><IconButton label="Export CSV" :icon="downloadIcon" :disabled="activeView === 'source' || !pivot?.values.length" @click="exportCsv" /></div></div>
           <div class="import-report-caption"><div><h2>{{ reportTitle }}</h2><p>{{ activeView === 'source' ? 'Original selected records, with your accepted field types.' : 'Arrange fields and choose aggregations in the field builder.' }}</p></div><Button type="button" class="import-reset" @click="resetReport">Reset layout</Button></div>
           <div v-show="activeView === 'pivot'" class="import-pivot-stage">
@@ -78,7 +78,8 @@ import downloadIcon from '@fortawesome/fontawesome-free/svgs/solid/download.svg?
 import { vRvControl } from '@revolist/ui/vue-control';
 import '@revolist/ui/styles.css';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGridComponent from '@revolist/vue3-datagrid';
+import type { DefineSetupFnComponent } from 'vue';
 import ImportIcon from './ImportIcon.vue';
 import { PivotPlugin, PivotChartsPlugin, PivotChartsUiPlugin, createPivotChartsRenderer, type PivotConfig, type PivotChartRef } from '@revolist/pivot';
 import type { GridPlugin } from '@revolist/revogrid';
@@ -89,6 +90,14 @@ import { LIMITS, type Field, type Matrix, type Workbook } from './import.types';
 import './style.css';
 
 const step = ref(1), error = ref(''), busy = ref(false), dragging = ref(false), isDark = ref(false);
+// The installed plugins add props and events to the grid at runtime.
+type PluginGridProps = InstanceType<typeof RevoGridComponent>['$props'] & {
+  pivot?: PivotConfig;
+  pivotCharts?: typeof chartConfig;
+  onPivotConfigUpdate?: typeof onConfigUpdate;
+};
+const RevoGrid = RevoGridComponent as DefineSetupFnComponent<PluginGridProps>;
+
 const fileInput = ref<HTMLInputElement>();
 const workspace = ref<HTMLElement>();
 const workbook = shallowRef<Workbook>();

@@ -24,7 +24,7 @@
       </div>
       <div class="dashboard-field">
         <span class="dashboard-compare-label">Compare</span>
-        <SegmentedSwitch class="dashboard-compare-options" :value="rowField" :options="rowOptions" role="radiogroup" aria-label="Compare"
+        <SegmentedSwitch class="dashboard-compare-options" :value="rowField" :options="rowOptions" role="radiogroup" ariaLabel="Compare"
           @update:model-value="updateRows" />
       </div>
       <Button @click="reset">Reset report</Button>
@@ -76,8 +76,8 @@
             :columns="CHARTS_COLUMNS"
             :colSize="columnSize"
             :pivot.prop="pivot"
-            :pivot-charts.prop="dashboardCharts"
-            :pivot-charts-ui.prop="FINANCIAL_PIVOT_CHARTS_UI"
+            :pivot-charts.prop.camel="dashboardCharts"
+            :pivot-charts-ui.prop.camel="FINANCIAL_PIVOT_CHARTS_UI"
             :column-types="FINANCIAL_COLUMN_TYPES"
             :plugins="dashboardPlugins"
             :theme="isDark ? 'darkCompact' : 'compact'"
@@ -93,7 +93,7 @@
 import { Button, Dropdown, SegmentedSwitch } from '@revolist/ui/vue';
 import '@revolist/ui/styles.css';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGrid from './pivot-grid.vue-props';
 import type { PivotChartRef, PivotChartsPlugin, PivotChartUpdatedEventDetail, PivotConfig } from '@revolist/pivot';
 import { createPivotChartsRenderer } from '@revolist/pivot';
 import { currentTheme, observeCurrentTheme } from './shared/theme';
@@ -110,7 +110,6 @@ import {
   createChartsConfig,
   dashboardRows,
   comparisonChartHeight,
-  type DashboardRows,
   dashboardFilterControl,
   updateDashboardFilter,
 } from './charts-dashboard.model';
@@ -231,7 +230,8 @@ function updateFilter(field: 'Year' | 'Brand', value: string) {
   pivotConfig.value = updateDashboardFilter(pivotConfig.value, field, value);
 }
 
-function updateRows(field: DashboardRows) {
+function updateRows(field: string | number) {
+  if (field !== 'Country' && field !== 'Category') return;
   pivotConfig.value = { ...pivotConfig.value, rows: [field] };
 }
 

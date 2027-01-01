@@ -33,6 +33,7 @@
     "build:angular": "vite build --mode angular",
     "build:frameworks": "node scripts/build-frameworks.mjs",
     "build:pages": "pnpm build && node scripts/build-pages.mjs",
+    "typecheck": "node tools/native-check/node_modules/typescript/bin/tsc --runExternalCode --noEmit -p tsconfig.check.json",
     "preview": "vite preview",
     "test": "pnpm test:trial-compatibility && pnpm test:unit && pnpm test:repository",
     "test:unit": "vitest run",
@@ -82,8 +83,7 @@
     "sass-embedded": "1.100.0",
     "typescript": "5.9.3",
     "vite": "8.2.1",
-    "vitest": "4.1.10",
-    "vue-tsc": "2.2.12"
+    "vitest": "4.1.10"
   },
   "pnpm": {
     "overrides": {

@@ -79,7 +79,8 @@
 import { Button, Dropdown } from '@revolist/ui/vue';
 import '@revolist/ui/styles.css';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGridComponent from '@revolist/vue3-datagrid';
+import type { DefineSetupFnComponent } from 'vue';
 import type { ColumnRegular, FocusAfterRenderEvent, GridPlugin } from '@revolist/revogrid';
 import { getPivotColumnMeta, getPivotRowMeta, type PivotDrilldownCellRef } from '@revolist/pivot';
 import { PaginationPlugin, type PageChangeEvent, type PaginationFullConfig } from '@revolist/revogrid-pro';
@@ -100,6 +101,14 @@ onUnmounted(() => { disconnectTheme?.(); });
 const page = ref(0);
 const pageSize = 15;
 const detailPlugins: GridPlugin[] = [PaginationPlugin];
+// The installed plugins add props and events to the grid at runtime.
+type PluginGridProps = InstanceType<typeof RevoGridComponent>['$props'] & {
+  pivot?: typeof pivotConfig;
+  pagination?: PaginationFullConfig;
+  onPagechange?: typeof onDetailPageChange;
+};
+const RevoGrid = RevoGridComponent as DefineSetupFnComponent<PluginGridProps>;
+
 const detailColumns: ColumnRegular[] = [
  { prop: 'id', name: 'ID', size: 130 },
  { prop: 'team', name: 'Team', size: 125 },
