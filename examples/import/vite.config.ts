@@ -4,6 +4,8 @@ export default defineConfig({
   base: './',
   cacheDir: '.vite',
   worker: { format: 'es' },
+  // The Import grid and its shared export action must use the same Pivot class.
+  resolve: { dedupe: ['@revolist/pivot'] },
   plugins: [
     vue({
       template: {

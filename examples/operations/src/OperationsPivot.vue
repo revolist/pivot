@@ -119,7 +119,8 @@
 import { Button, Dropdown } from '@revolist/ui/vue';
 import '@revolist/ui/styles.css';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGridComponent from '@revolist/vue3-datagrid';
+import type { DefineSetupFnComponent } from 'vue';
 import type {
   ColumnRegular,
   FocusAfterRenderEvent,
@@ -147,6 +148,14 @@ import {
   type TicketTeam,
 } from './tickets';
 import { currentTheme, observeCurrentTheme } from '../../../src/shared/theme';
+
+// The installed plugins add props and events to the grid at runtime.
+type PluginGridProps = InstanceType<typeof RevoGridComponent>['$props'] & {
+  pivot?: typeof pivotConfig;
+  pagination?: PaginationFullConfig;
+  onPagechange?: typeof onDetailPageChange;
+};
+const RevoGrid = RevoGridComponent as DefineSetupFnComponent<PluginGridProps>;
 
 const team = ref<TicketTeam | 'All'>('All');
 const priority = ref<TicketPriority | 'All'>('All');

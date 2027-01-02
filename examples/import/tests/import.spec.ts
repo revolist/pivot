@@ -144,7 +144,7 @@ test('mixed columns block invalid conversions; ranges and decimal overrides are 
     page.getByRole('button', { name: 'Create pivot', exact: true }),
   ).toBeEnabled();
   await page.getByText('Data range', { exact: true }).click();
-  await page.getByLabel('Last data row').fill('2');
+  await page.getByRole('textbox', { name: 'Last data row', exact: true }).fill('2');
   await page
     .getByRole('combobox', { name: 'Decimal separator', exact: true })
     .click();
@@ -157,7 +157,7 @@ test('mixed columns block invalid conversions; ranges and decimal overrides are 
   await page
     .getByRole('option', { name: 'Comma (1234,56)', exact: true })
     .click();
-  await expect(page.getByLabel('Last data row')).toHaveValue('2');
+  await expect(page.getByRole('textbox', { name: 'Last data row', exact: true })).toHaveValue('2');
   await page
     .getByRole('combobox', { name: 'Type for Amount', exact: true })
     .click();

@@ -34,7 +34,8 @@
     "build:frameworks": "node scripts/build-frameworks.mjs",
     "build:pages": "pnpm build && node scripts/build-pages.mjs",
     "preview": "vite preview",
-    "test": "pnpm test:trial-compatibility && pnpm test:unit && pnpm test:repository",
+    "typecheck": "node tools/native-check/node_modules/typescript/bin/tsc --runExternalCode --noEmit -p tsconfig.app.json && pnpm --filter './examples/*' -r run typecheck",
+    "test": "pnpm typecheck && pnpm test:trial-compatibility && pnpm test:unit && pnpm test:repository",
     "test:unit": "vitest run",
     "test:repository": "node scripts/verify-repository.mjs",
     "test:e2e": "playwright test",
@@ -81,8 +82,7 @@
     "sass-embedded": "1.100.0",
     "typescript": "6.0.3",
     "vite": "8.2.1",
-    "vitest": "4.1.10",
-    "vue-tsc": "^3.2.0"
+    "vitest": "4.1.10"
   },
   "pnpm": {
     "overrides": {

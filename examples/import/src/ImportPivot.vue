@@ -274,7 +274,7 @@
               :value="activeView"
               :options="views"
               role="tablist"
-              aria-label="Data view"
+              ariaLabel="Data view"
               @update:model-value="(value) => changeView(value as View)"
             />
             <div>
@@ -407,7 +407,8 @@ import {
   shallowRef,
   watch,
 } from 'vue';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGridComponent from '@revolist/vue3-datagrid';
+import type { DefineSetupFnComponent } from 'vue';
 import ImportIcon from './ImportIcon.vue';
 import {
   PivotPlugin,
@@ -639,6 +640,14 @@ const plugins = [
   PivotChartsPlugin,
   PivotChartsUiPlugin,
 ] as GridPlugin[];
+// The installed plugins add props and events to the grid at runtime.
+type PluginGridProps = InstanceType<typeof RevoGridComponent>['$props'] & {
+  pivot?: PivotConfig;
+  pivotCharts?: typeof chartConfig;
+  onPivotConfigUpdate?: typeof onConfigUpdate;
+};
+const RevoGrid = RevoGridComponent as DefineSetupFnComponent<PluginGridProps>;
+
 const chartConfig = {
   renderer: createPivotChartsRenderer({ fontFamily: 'inherit' }),
   defaultChartType: 'groupedColumn' as const,

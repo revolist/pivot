@@ -4,6 +4,8 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentProps,
+  type ComponentType,
   type DetailedHTMLProps,
 } from 'react';
 import { RevoGrid, type DataType } from '@revolist/react-datagrid';
@@ -42,6 +44,15 @@ import {
   type FinancialPivotHeaderState,
   type FinancialPivotAction,
 } from './financial-pivot-header/financial-pivot-header';
+
+type PivotGridProps = ComponentProps<typeof RevoGrid> & {
+  multiRowHeader?: typeof FINANCIAL_MULTI_ROW_HEADER;
+  pivot?: Partial<PivotConfig>;
+  pivotCharts?: typeof FINANCIAL_PIVOT_CHARTS;
+  pivotChartsUi?: typeof FINANCIAL_PIVOT_CHARTS_UI;
+};
+
+const PivotGrid = RevoGrid as ComponentType<PivotGridProps>;
 
 defineFinancialPivotHeaderElement();
 
@@ -306,7 +317,7 @@ function PivotShowcase({
             ref={gridHostRef}
             className="pivot-grid-container h-full overflow-hidden"
           >
-            <RevoGrid
+            <PivotGrid
               ref={gridRef}
               className="overflow-hidden skip-style h-full min-h-0 cell-border"
               hideAttribution
