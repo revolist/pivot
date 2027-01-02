@@ -21,7 +21,7 @@
     "preact": "10.29.1"
   },
   "devDependencies": {
-    "typescript": "~6.0.3",
+    "typescript": "7.1.2",
     "vite": "^6.3.5"
   }
 }

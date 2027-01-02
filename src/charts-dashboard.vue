@@ -196,7 +196,6 @@ import {
   createChartsConfig,
   dashboardRows,
   comparisonChartHeight,
-  type DashboardRows,
   dashboardFilterControl,
   updateDashboardFilter,
 } from './charts-dashboard.model';
@@ -380,7 +379,8 @@ function updateFilter(field: 'Year' | 'Brand', value: string) {
   pivotConfig.value = updateDashboardFilter(pivotConfig.value, field, value);
 }
 
-function updateRows(field: DashboardRows) {
+function updateRows(field: string | number) {
+  if (field !== 'Country' && field !== 'Category') return;
   pivotConfig.value = { ...pivotConfig.value, rows: [field] };
 }
 

@@ -154,7 +154,7 @@
           <div class="import-range">
             <span class="import-range__label">Data range</span
             ><PreactRangeSlider
-              :min="Math.min(headerRow + 1, cells.length)"
+              :min="Math.min(Number(headerRow) + 1, cells.length)"
               :max="cells.length"
               :from-value="firstRow"
               :to-value="lastRow"
@@ -445,7 +445,7 @@ const fileInput = ref<HTMLInputElement>();
 const workspace = ref<HTMLElement>();
 const workbook = shallowRef<Workbook>();
 const sheetIndex = ref(0),
-  headerRow = ref(1),
+  headerRow = ref<number | ''>(1),
   firstRow = ref(2),
   lastRow = ref(2);
 const decimal = ref<'.' | ','>('.');
@@ -479,7 +479,7 @@ const table = computed(() => {
   try {
     return inspectTable(
       cells.value,
-      headerRow.value,
+      Number(headerRow.value),
       firstRow.value,
       lastRow.value,
       decimal.value,
@@ -492,7 +492,7 @@ function refreshFields() {
   try {
     fields.value = inspectTable(
       cells.value,
-      headerRow.value,
+      Number(headerRow.value),
       firstRow.value,
       lastRow.value,
       decimal.value,
@@ -505,13 +505,13 @@ function refreshFields() {
 }
 watch(cells, () => {
   headerRow.value = detectHeader(cells.value);
-  firstRow.value = headerRow.value + 1;
+  firstRow.value = Number(headerRow.value) + 1;
   lastRow.value = cells.value.length;
   refreshFields();
 });
 watch(decimal, refreshFields);
 watch(headerRow, () => {
-  firstRow.value = headerRow.value + 1;
+  firstRow.value = Number(headerRow.value) + 1;
   refreshFields();
 });
 watch([firstRow, lastRow], refreshFields);

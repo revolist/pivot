@@ -19,6 +19,7 @@
     "url": "https://github.com/revolist/pivot/issues"
   },
   "scripts": {
+    "typecheck": "node node_modules/@typescript/native/bin/tsc --runExternalCode --noEmit -p tsconfig.check.json",
     "data:contoso": "python3 scripts/import-contoso.py",
     "data:contoso:test": "python3 -B scripts/test-import-contoso.py",
     "dev": "pnpm dev:ts",
@@ -67,6 +68,7 @@
     "preact": "10.29.1"
   },
   "devDependencies": {
+    "@typescript/native": "npm:typescript@7.1.2",
     "@analogjs/vite-plugin-angular": "3.0.1",
     "@angular/build": "22.2.0",
     "@angular/cli": "22.2.0",
