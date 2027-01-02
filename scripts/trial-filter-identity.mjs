@@ -1,37 +1,40 @@
-import ts from 'typescript';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-/** Repair only the six corrupted self-references in the published 2.10.0 class. */
-export function repairTrialFilterIdentity(code) {
-  const tree = ts.createSourceFile(
-    'trial.js',
-    code,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.JS,
-  );
+import {
+  isClassExpression,
+  isComputedPropertyName,
+  isIdentifier,
+  isImportDeclaration,
+  isNamedImports,
+  isStringLiteral,
+} from '@typescript/native/ast';
+import { API, ScriptKind } from '@typescript/native/sync';
+
+function repairParsedFilterIdentity(code, tree) {
   const bindings = {};
   for (const node of tree.statements) {
-    if (!ts.isImportDeclaration(node)) continue;
-    for (const item of node.importClause?.namedBindings?.elements ?? []) {
+    if (!isImportDeclaration(node)) continue;
+    const named = node.importClause?.namedBindings;
+    if (!named || !isNamedImports(named)) continue;
+    for (const item of named.elements) {
       bindings[(item.propertyName ?? item.name).text] = item.name.text;
     }
   }
   const edits = [];
   const methodName = (name) => {
-    if (ts.isComputedPropertyName(name))
-      return ts.isStringLiteral(name.expression)
+    if (isComputedPropertyName(name))
+      return isStringLiteral(name.expression)
         ? name.expression.text
         : undefined;
-    return ts.isIdentifier(name) || ts.isStringLiteral(name)
+    return isIdentifier(name) || isStringLiteral(name)
       ? name.text
       : undefined;
   };
   let candidates = 0;
   const visit = (node) => {
     if (
-      ts.isClassExpression(node) &&
+      isClassExpression(node) &&
       node.name &&
       node.heritageClauses?.some((clause) =>
         clause.types.some(
@@ -51,9 +54,9 @@ export function repairTrialFilterIdentity(code) {
       for (const member of node.members) {
         const references = [];
         const collect = (child) => {
-          if (ts.isIdentifier(child) && child.text === bindings.BasePlugin)
+          if (isIdentifier(child) && child.text === bindings.BasePlugin)
             references.push(child);
-          ts.forEachChild(child, collect);
+          child.forEachChild(collect);
         };
         collect(member);
         if (!references.length) continue;
@@ -74,7 +77,7 @@ export function repairTrialFilterIdentity(code) {
       }
       return;
     }
-    ts.forEachChild(node, visit);
+    node.forEachChild(visit);
   };
   visit(tree);
   if (candidates !== 1) throw new Error('Unexpected trial filter class count');
@@ -83,6 +86,23 @@ export function repairTrialFilterIdentity(code) {
     repaired =
       repaired.slice(0, edit.start) + edit.text + repaired.slice(edit.end);
   return { code: repaired, replacements: edits.length };
+}
+
+/** Repair only the six corrupted self-references in the published 2.10.0 class. */
+export function repairTrialFilterIdentity(code) {
+  const compiler = new API();
+  try {
+    const lease = compiler.createSourceFile(resolve('trial.js'), code, {
+      scriptKind: ScriptKind.JS,
+    });
+    try {
+      return repairParsedFilterIdentity(code, lease.sourceFile);
+    } finally {
+      lease.dispose();
+    }
+  } finally {
+    compiler.close();
+  }
 }
 
 /** Temporary build-time compatibility for the exact public trial versions. */
